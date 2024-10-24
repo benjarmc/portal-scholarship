@@ -110,7 +110,7 @@ export class ClassicLayoutComponent implements OnInit, OnDestroy {
      *
      * @param name
      */
-    toggleNavigation(name: string): void {
+    /*toggleNavigation(name: string): void {
         // Get the navigation
         const navigation =
             this._fuseNavigationService.getComponent<FuseVerticalNavigationComponent>(
@@ -121,5 +121,5 @@ export class ClassicLayoutComponent implements OnInit, OnDestroy {
             // Toggle the opened status
             navigation.toggle();
         }
-    }
+    }*/
 }

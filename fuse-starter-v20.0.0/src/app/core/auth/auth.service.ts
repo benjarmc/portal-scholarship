@@ -119,6 +119,10 @@ export class AuthService {
     signOut(): Observable<any> {
         // Remove the access token from the local storage
         localStorage.removeItem('accessToken');
+        localStorage.removeItem('type');
+        localStorage.removeItem('firstname');
+        localStorage.removeItem('lastname');
+        localStorage.removeItem('email');
 
         // Set the authenticated flag to false
         this._authenticated = false;
@@ -157,6 +161,7 @@ export class AuthService {
      * Check the authentication status
      */
     check(): Observable<boolean> {
+
         // Check if the user is logged in
         if (this._authenticated) {
             return of(true);
@@ -168,9 +173,9 @@ export class AuthService {
         }
 
         // Check the access token expire date
-        if (AuthUtils.isTokenExpired(this.accessToken)) {
+        /*if (AuthUtils.isTokenExpired(this.accessToken)) {
             return of(false);
-        }
+        }*/
 
         // If the access token exists, and it didn't expire, sign in using it
         return this.signInUsingToken();

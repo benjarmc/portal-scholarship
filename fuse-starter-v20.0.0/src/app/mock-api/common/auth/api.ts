@@ -80,16 +80,19 @@ export class AuthMockApi {
                 const accessToken = request.body.accessToken;
 
                 // Verify the token
-                if (this._verifyJWTToken(accessToken)) {
+                
                     return [
                         200,
                         {
-                            user: cloneDeep(this._user),
-                            accessToken: this._generateJWTToken(),
+                            user: {
+                                name: localStorage.firstname + " " + localStorage.lastname,
+                                email: localStorage.email,
+                            },
+                            accessToken: accessToken,
                             tokenType: 'bearer',
                         },
                     ];
-                }
+                
 
                 // Invalid token
                 return [

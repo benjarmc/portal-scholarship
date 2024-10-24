@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
     FormsModule,
@@ -16,7 +17,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router, RouterLink } from '@angular/router';
 import { fuseAnimations } from '@fuse/animations';
 import { FuseAlertComponent, FuseAlertType } from '@fuse/components/alert';
-import { AuthService } from 'app/core/auth/auth.service';
+import { AuthenticationService } from 'app/services/authentication.service';
 
 @Component({
     selector: 'auth-sign-up',
@@ -35,6 +36,7 @@ import { AuthService } from 'app/core/auth/auth.service';
         MatIconModule,
         MatCheckboxModule,
         MatProgressSpinnerModule,
+        CommonModule
     ],
 })
 export class AuthSignUpComponent implements OnInit {
@@ -46,15 +48,17 @@ export class AuthSignUpComponent implements OnInit {
     };
     signUpForm: UntypedFormGroup;
     showAlert: boolean = false;
+    selectedStudent: boolean = true
+    selectedSchool: boolean = false
 
     /**
      * Constructor
      */
     constructor(
-        private _authService: AuthService,
+        private _authService: AuthenticationService,
         private _formBuilder: UntypedFormBuilder,
         private _router: Router
-    ) {}
+    ) { }
 
     // -----------------------------------------------------------------------------------------------------
     // @ Lifecycle hooks
@@ -66,12 +70,26 @@ export class AuthSignUpComponent implements OnInit {
     ngOnInit(): void {
         // Create the form
         this.signUpForm = this._formBuilder.group({
-            name: ['', Validators.required],
+            firstname: ['', Validators.required],
+            lastname: ['', Validators.required],
             email: ['', [Validators.required, Validators.email]],
             password: ['', Validators.required],
-            company: [''],
-            agreements: ['', Validators.requiredTrue],
+            type: ['student', Validators.required],
+
         });
+    }
+
+    toggleType(type: string){
+        if(type == "student"){
+            this.selectedStudent = true
+            this.selectedSchool = false
+            this.signUpForm.controls['type'].setValue("student")
+        }else{
+            this.selectedStudent = false
+            this.selectedSchool = true
+            this.signUpForm.controls['type'].setValue("school")
+
+        }
     }
 
     // -----------------------------------------------------------------------------------------------------
@@ -94,12 +112,19 @@ export class AuthSignUpComponent implements OnInit {
         this.showAlert = false;
 
         // Sign up
-        this._authService.signUp(this.signUpForm.value).subscribe(
-            (response) => {
-                // Navigate to the confirmation required page
-                this._router.navigateByUrl('/confirmation-required');
+        this._authService.signUp(this.signUpForm.value).subscribe({
+            next: (res: any) => {
+                if (res.token) {
+                    /*localStorage.setItem("accessToken", res.token)
+                    localStorage.setItem("type", res.type)
+                    localStorage.setItem("firstname", res.firstname)
+                    localStorage.setItem("lastname", res.lastname)
+                    localStorage.setItem("email", res.email)*/
+                    window.location.href = "sign-in"
+                }
+
             },
-            (response) => {
+            error: (err: any) => {
                 // Re-enable the form
                 this.signUpForm.enable();
 
@@ -114,7 +139,9 @@ export class AuthSignUpComponent implements OnInit {
 
                 // Show the alert
                 this.showAlert = true;
+
             }
+        }
         );
     }
 }

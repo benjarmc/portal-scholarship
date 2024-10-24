@@ -99,6 +99,7 @@ const config = {
             },
             colors: {
                 gray: colors.slate,
+                custom: '#0D0243'
             },
             flex: {
                 0: '0 0 auto',

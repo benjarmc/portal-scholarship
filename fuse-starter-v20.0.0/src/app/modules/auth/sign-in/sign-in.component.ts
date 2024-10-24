@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
+    FormControl,
     FormsModule,
     NgForm,
     ReactiveFormsModule,
@@ -17,6 +18,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { fuseAnimations } from '@fuse/animations';
 import { FuseAlertComponent, FuseAlertType } from '@fuse/components/alert';
 import { AuthService } from 'app/core/auth/auth.service';
+import { AuthenticationService } from 'app/services/authentication.service';
 
 @Component({
     selector: 'auth-sign-in',
@@ -52,10 +54,10 @@ export class AuthSignInComponent implements OnInit {
      */
     constructor(
         private _activatedRoute: ActivatedRoute,
-        private _authService: AuthService,
+        private _authService: AuthenticationService,
         private _formBuilder: UntypedFormBuilder,
         private _router: Router
-    ) {}
+    ) { }
 
     // -----------------------------------------------------------------------------------------------------
     // @ Lifecycle hooks
@@ -67,11 +69,8 @@ export class AuthSignInComponent implements OnInit {
     ngOnInit(): void {
         // Create the form
         this.signInForm = this._formBuilder.group({
-            email: [
-                'hughes.brian@company.com',
-                [Validators.required, Validators.email],
-            ],
-            password: ['admin', Validators.required],
+            email: new FormControl('', [Validators.required, Validators.email]),
+            password: new FormControl('', [Validators.required]),
             rememberMe: [''],
         });
     }
@@ -95,22 +94,20 @@ export class AuthSignInComponent implements OnInit {
         // Hide the alert
         this.showAlert = false;
 
+        const credentials = this.signInForm.value;
         // Sign in
-        this._authService.signIn(this.signInForm.value).subscribe(
-            () => {
-                // Set the redirect url.
-                // The '/signed-in-redirect' is a dummy url to catch the request and redirect the user
-                // to the correct page after a successful sign in. This way, that url can be set via
-                // routing file and we don't have to touch here.
-                const redirectURL =
-                    this._activatedRoute.snapshot.queryParamMap.get(
-                        'redirectURL'
-                    ) || '/signed-in-redirect';
-
-                // Navigate to the redirect url
-                this._router.navigateByUrl(redirectURL);
+        this._authService.signIn(credentials.email, credentials.password).subscribe({
+            next: (res: any) => {
+                if (res.token) {
+                    localStorage.setItem("accessToken", res.token)
+                    localStorage.setItem("type", res.type)
+                    localStorage.setItem("firstname", res.firstname)
+                    localStorage.setItem("lastname", res.lastname)
+                    localStorage.setItem("email", res.email)
+                    window.location.href = "home"
+                }
             },
-            (response) => {
+            error: (err: any) => {
                 // Re-enable the form
                 this.signInForm.enable();
 
@@ -120,12 +117,20 @@ export class AuthSignInComponent implements OnInit {
                 // Set the alert
                 this.alert = {
                     type: 'error',
-                    message: 'Wrong email or password',
+                    message: err.error.message,
                 };
 
                 // Show the alert
                 this.showAlert = true;
+
+                setTimeout(() => {
+                    this.showAlert = false;
+                }, 2000);
+
             }
+        }
+
+
         );
     }
 }
