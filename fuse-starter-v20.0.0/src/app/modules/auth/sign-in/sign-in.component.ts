@@ -104,7 +104,13 @@ export class AuthSignInComponent implements OnInit {
                     localStorage.setItem("firstname", res.firstname)
                     localStorage.setItem("lastname", res.lastname)
                     localStorage.setItem("email", res.email)
-                    window.location.href = "home"
+
+                    if(res.type == "school"){
+                        window.location.href = "school/dashboard"
+                    }else{
+                        window.location.href = "student/dashboard"
+
+                    }
                 }
             },
             error: (err: any) => {

@@ -74,7 +74,15 @@ export const appRoutes: Route[] = [
             initialData: initialDataResolver
         },
         children: [
-            { path: 'home', loadChildren: () => import('app/modules/admin/example/example.routes') },
+            { path: 'school', loadChildren: () => import('app/modules/school/school.routes') },
+            { path: 'student', loadChildren: () => import('app/modules/student/student.routes') }
+            
         ]
+    },
+    {
+        path: '',
+        canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard],
+        component: LayoutComponent,
     }
 ];
