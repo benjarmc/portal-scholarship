@@ -73,6 +73,17 @@ export class AuthSignInComponent implements OnInit {
             password: new FormControl('', [Validators.required]),
             rememberMe: [''],
         });
+
+        const accessToken = localStorage.accessToken
+        console.log(accessToken)
+        if(accessToken != undefined){
+            if(localStorage.type == "school"){
+                window.location.href = "school/dashboard"
+            }else{
+                window.location.href = "student/dashboard"
+            }
+
+        }
     }
 
     // -----------------------------------------------------------------------------------------------------
