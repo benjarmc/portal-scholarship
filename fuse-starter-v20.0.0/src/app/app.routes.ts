@@ -76,7 +76,10 @@ export const appRoutes: Route[] = [
         },
         children: [
             { path: 'school', loadChildren: () => import('app/modules/school/school.routes') },
-            { path: 'student', loadChildren: () => import('app/modules/student/student.routes') }
+            { path: 'student', loadChildren: () => import('app/modules/student/student.routes') },
+            { path: 'common', loadChildren: () => import('app/modules/common/common.routes') },
+            { path: 'profile', loadChildren: () => import('app/modules/profile/profile.routes') }
+
             
         ]
     },

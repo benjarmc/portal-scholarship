@@ -14,7 +14,14 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router } from '@angular/router';
 import { ApexOptions, NgApexchartsModule } from 'ng-apexcharts';
 import { Subject, takeUntil } from 'rxjs';
+import {MatTableModule} from '@angular/material/table';
 
+const ELEMENT_DATA: any[] = [
+    {purchaseDate: '03/11/2024', lastDownload: '03/11/2024', listName: 'listName', downloadList: 'downloadList', receipt: 'receipt'},
+    {purchaseDate: '03/11/2024', lastDownload: '03/11/2024', listName: 'listName', downloadList: 'downloadList', receipt: 'receipt'},
+    {purchaseDate: '03/11/2024', lastDownload: '03/11/2024', listName: 'listName', downloadList: 'downloadList', receipt: 'receipt'},
+    {purchaseDate: '03/11/2024', lastDownload: '03/11/2024', listName: 'listName', downloadList: 'downloadList', receipt: 'receipt'},
+  ];
 @Component({
     selector: 'downloads-school',
     templateUrl: 'downloads.component.html',
@@ -29,11 +36,12 @@ import { Subject, takeUntil } from 'rxjs';
         NgApexchartsModule,
         MatTooltipModule,
         DecimalPipe,
+        MatTableModule
     ],
 })
 export class DownloadsSchoolComponent implements OnInit, OnDestroy {
-    
-
+    displayedColumns: string[] = ['purchaseDate', 'lastDownload', 'listName', 'downloadList', 'receipt'];
+    dataSource = ELEMENT_DATA;
     /**
      * Constructor
      */

@@ -8,7 +8,7 @@ import {
 import { SchoolComponent } from 'app/modules/school/school.component';
 import { catchError, throwError } from 'rxjs';
 import { DashboardSchoolComponent } from './dashboard/dashboard.component';
-import { SchoolarshipSchoolComponent } from './schoolarships/schoolarships.component';
+import { ScholarshipSchoolComponent } from './scholarships/scholarships.component';
 import { DownloadsSchoolComponent } from './downloads/downloads.component';
 import { SearchSchoolComponent } from './search/search.component';
 
@@ -37,9 +37,9 @@ export default [
                 component: DashboardSchoolComponent,
             },
             {
-                path: 'schoolarships',
+                path: 'scholarships',
                 pathMatch: 'full',
-                component: SchoolarshipSchoolComponent,
+                component: ScholarshipSchoolComponent,
             },
             {
                 path: 'downloads',

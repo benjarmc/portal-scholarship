@@ -8,7 +8,7 @@ import {
 import { catchError, throwError } from 'rxjs';
 import { StudentComponent } from './student.component';
 import { DashboardStudentComponent } from './dashboard/dashboard.component';
-import { SchoolarshipStudentComponent } from './schoolarships/schoolarships.component';
+import { ScholarshipStudentComponent } from './scholarships/scholarships.component';
 import { SearchStudentComponent } from './search/search.component';
 /**
  * Course resolver
@@ -35,9 +35,9 @@ export default [
                 component: DashboardStudentComponent,
             },
             {
-                path: 'schoolarships',
+                path: 'scholarships',
                 pathMatch: 'full',
-                component: SchoolarshipStudentComponent,
+                component: ScholarshipStudentComponent,
             },
             
             {

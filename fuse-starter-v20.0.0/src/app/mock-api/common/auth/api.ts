@@ -87,6 +87,7 @@ export class AuthMockApi {
                             user: {
                                 name: localStorage.firstname + " " + localStorage.lastname,
                                 email: localStorage.email,
+                                type: localStorage.type
                             },
                             accessToken: accessToken,
                             tokenType: 'bearer',

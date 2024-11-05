@@ -16,11 +16,11 @@ export const studentNavigation: FuseNavigationItem[] = [
                 link: 'student/dashboard'
             },
             {
-                id: 'schoolarship',
-                title: 'My schoolarships',
+                id: 'scholarship',
+                title: 'My scholarships',
                 type: 'basic',
                 icon: 'heroicons_outline:banknotes',
-                link: 'student/schoolarships'
+                link: 'student/scholarships'
             },
             {
                 id: 'search',
@@ -40,7 +40,7 @@ export const studentNavigation: FuseNavigationItem[] = [
         title: 'Help center',
         type: 'basic',
         icon: 'heroicons_outline:chat-bubble-bottom-center-text',
-        link: '/example'
+        link: '/common/help'
     },
     
 ];
@@ -60,11 +60,11 @@ export const schoolNavigation: FuseNavigationItem[] = [
                 link: 'school/dashboard'
             },
             {
-                id: 'schoolarship',
-                title: 'My schoolarships',
+                id: 'scholarship',
+                title: 'My scholarships',
                 type: 'basic',
                 icon: 'heroicons_outline:banknotes',
-                link: 'school/schoolarships'
+                link: 'school/scholarships'
             },
             {
                 id: 'search',
@@ -91,7 +91,7 @@ export const schoolNavigation: FuseNavigationItem[] = [
         title: 'Help center',
         type: 'basic',
         icon: 'heroicons_outline:chat-bubble-bottom-center-text',
-        link: '/example'
+        link: '/common/help'
     },
     
 ];

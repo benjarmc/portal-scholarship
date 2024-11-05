@@ -16,8 +16,8 @@ import { ApexOptions, NgApexchartsModule } from 'ng-apexcharts';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
-    selector: 'schoolarships-student',
-    templateUrl: 'schoolarships.component.html',
+    selector: 'scholarships-student',
+    templateUrl: 'scholarships.component.html',
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
@@ -31,7 +31,7 @@ import { Subject, takeUntil } from 'rxjs';
         DecimalPipe,
     ],
 })
-export class SchoolarshipStudentComponent implements OnInit, OnDestroy {
+export class ScholarshipStudentComponent implements OnInit, OnDestroy {
 
 
     /**

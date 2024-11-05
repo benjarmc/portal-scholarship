@@ -17,6 +17,7 @@ import { Router } from '@angular/router';
 import { UserService } from 'app/core/user/user.service';
 import { User } from 'app/core/user/user.types';
 import { Subject, takeUntil } from 'rxjs';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'user',
@@ -31,6 +32,7 @@ import { Subject, takeUntil } from 'rxjs';
         MatIconModule,
         NgClass,
         MatDividerModule,
+        RouterLink
     ],
 })
 export class UserComponent implements OnInit, OnDestroy {
@@ -39,7 +41,8 @@ export class UserComponent implements OnInit, OnDestroy {
     /* eslint-enable @typescript-eslint/naming-convention */
 
     @Input() showAvatar: boolean = true;
-    user: User;
+    user: any;
+    profileUrl: string
 
     private _unsubscribeAll: Subject<any> = new Subject<any>();
 
@@ -65,7 +68,12 @@ export class UserComponent implements OnInit, OnDestroy {
             .pipe(takeUntil(this._unsubscribeAll))
             .subscribe((user: User) => {
                 this.user = user;
+                if(this.user.type == "school"){
+                    this.profileUrl = "profile/school"
+                }else{
+                    this.profileUrl = "profile/student"
 
+                }
                 // Mark for check
                 this._changeDetectorRef.markForCheck();
             });

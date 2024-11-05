@@ -1,0 +1,89 @@
+<div class="flex w-full flex-auto flex-col">
+    <div class="mx-auto flex w-full max-w-screen-xl flex-wrap p-6 md:p-8">
+        <!-- Title and action buttons -->
+        <div class="flex w-full items-center justify-between">
+            <div>
+                <div class="text-3xl font-semibold leading-8 tracking-tight">
+                    Profile
+                </div>
+                <div class="text-secondary font-medium tracking-tight">
+                    Another great day in helping students
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-auto overflow-hidden mt-7 rounded-lg">
+            <div class="flex flex-auto flex-col overflow-hidden sm:mb-18 ">
+                <form class="mt-8 grid w-full gap-6 sm:grid-cols-4">
+                    <div class="sm:col-span-2">
+                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
+                            <mat-label>First Name</mat-label>
+                            <input [formControlName]="'title'" matInput />
+                        </mat-form-field>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
+                            <mat-label>Last Name</mat-label>
+                            <input [formControlName]="'company'" matInput />
+                        </mat-form-field>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
+                            <mat-label>Email</mat-label>
+                            <input [formControlName]="'company'" matInput />
+                        </mat-form-field>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
+                            <mat-label>Phone</mat-label>
+                            <input [formControlName]="'company'" matInput />
+                        </mat-form-field>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
+                            <mat-label>University</mat-label>
+                            <input [formControlName]="'company'" matInput />
+                        </mat-form-field>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
+                            <mat-label>Country</mat-label>
+                            <input [formControlName]="'company'" matInput />
+                        </mat-form-field>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
+                            <mat-label>Card Number</mat-label>
+                            <input [formControlName]="'company'" matInput type="number"/>
+                        </mat-form-field>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
+                            <mat-label>CVV</mat-label>
+                            <input [formControlName]="'company'" matInput type="number"/>
+                        </mat-form-field>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
+                            <mat-label>Expire Date</mat-label>
+                            <input [formControlName]="'company'" matInput type="date"/>
+                        </mat-form-field>
+                    </div>
+                    <div class="sm:col-span-4 flex items-center justify-start">
+                        <button
+                            mat-button
+                            class="bg-custom text-white w-60"
+                        >
+                            Update
+                        </button>
+                        <button
+                            class="ml-6 bg-red-500 text-white w-60"
+                            mat-flat-button
+                        >
+                            Delete Account
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

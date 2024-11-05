@@ -7,15 +7,74 @@
                     Search students
                 </div>
                 <div class="text-secondary font-medium tracking-tight">
-                    School
+                    Another great day in helping students
                 </div>
             </div>
-            <div class="ml-6 flex items-center">
-                
-                
+        </div>
+        <div class="flex flex-auto overflow-hidden mt-7 bg-card rounded-lg">
+            <div class="flex flex-auto flex-col overflow-hidden sm:mb-18 sm:overflow-y-auto">
+                <form class="mt-8" [formGroup]="searchForm" #searchFormNgForm="ngForm">
+                    <div class="grid grid-cols-1  gap-8 sm:mb-9 sm:grid-cols-2 lg:grid-cols-4 ml-10 mr-10">
+                        <div class="flex h-17 w-78 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Citizenship</mat-label>
+                                <input id="citizenship" matInput [formControlName]="'citizenship'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 w-78 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Location</mat-label>
+                                <input id="location" matInput [formControlName]="'location'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 w-78 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Gender</mat-label>
+                                <input id="gender" matInput [formControlName]="'gender'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 w-78 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Age</mat-label>
+                                <input id="age" matInput [formControlName]="'age'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 w-78 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Area of study</mat-label>
+                                <input id="studyArea" matInput [formControlName]="'studyArea'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 w-78 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Level of study</mat-label>
+                                <input id="studyLevel" matInput [formControlName]="'studyLevel'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 w-78 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Start date</mat-label>
+                                <input id="startDate" matInput [formControlName]="'startDate'" />
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="sm:mb-2  ml-10 mr-10 ">
+                        <button class="sm:ml-auto sm:mt-0 " mat-flat-button
+                            style="background-color: #0D0243; color: white;">
+                            Update Count
+                        </button>
+                            <span style="margin-left: 50px;">Names: </span>
+                    </div>
+                    <div class="sm:mb-9  ml-10 mr-10">
+                        <button class="sm:ml-auto sm:mt-0" mat-flat-button
+                            style="background-color: var(--mat-standard-button-toggle-selected-state-background-color);">
+                            Purchase
+                        </button>
+                    </div>
+                </form>
 
-                
             </div>
         </div>
+
     </div>
 </div>
