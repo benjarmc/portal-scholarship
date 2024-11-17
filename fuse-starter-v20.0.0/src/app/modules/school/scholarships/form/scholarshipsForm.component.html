@@ -1,0 +1,89 @@
+<div class="flex w-full flex-auto flex-col">
+    <div class="mx-auto flex w-full max-w-screen-xl flex-wrap p-6 md:p-8">
+        <!-- Title and action buttons -->
+        <div class="flex w-full items-center justify-between">
+            <div>
+                <div class="text-3xl font-semibold leading-8 tracking-tight">
+                    Add scholarship
+                </div>
+                <div class="text-secondary font-medium tracking-tight">
+                    Another great day in helping students
+                </div>
+            </div>
+            <div class="ml-6 flex items-center">
+
+            </div>
+        </div>
+        <div class="flex flex-auto overflow-hidden mt-7 bg-card rounded-lg">
+            <div class="flex flex-auto flex-col overflow-hidden sm:mb-18 sm:overflow-y-auto">
+                <form class="mt-8" [formGroup]="scholarshipForm" #scholarshipFormNgForm="ngForm">
+                    <div class="grid grid-cols-2 gap-10 sm:mb-9 sm:grid-cols-2 lg:grid-cols-2 ml-10 mr-10">
+                        <div class="flex h-17 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>University</mat-label>
+                                <input id="university" matInput [formControlName]="'university'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Scholarship name</mat-label>
+                                <input id="name" matInput [formControlName]="'name'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 flex-col overflow-hidden col-span-2">
+                            <mat-form-field class="w-full">
+                                <mat-label>Description</mat-label>
+                                <textarea id="description" matInput [formControlName]="'description'" ></textarea>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-10 sm:mb-9 sm:grid-cols-3 lg:grid-cols-3 ml-10 mr-10">
+                        <div class="flex h-17 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Value</mat-label>
+                                <input type="number" id="value" matInput [formControlName]="'value'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Quantity</mat-label>
+                                <input type="number" id="quantity" matInput [formControlName]="'quantity'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Due Date</mat-label>
+                                <input type="date" id="dueDate" matInput [formControlName]="'dueDate'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>City</mat-label>
+                                <input id="city" matInput [formControlName]="'city'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>State</mat-label>
+                                <input id="state" matInput [formControlName]="'state'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Country</mat-label>
+                                <select  id="country" matNativeControl [formControlName]="'country'">
+                                    <option value=""></option>
+                            
+                                </select>
+                            </mat-form-field>
+                        </div>
+                        
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+</div>

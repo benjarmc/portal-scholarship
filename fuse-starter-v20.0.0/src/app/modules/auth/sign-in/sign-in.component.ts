@@ -75,7 +75,6 @@ export class AuthSignInComponent implements OnInit {
         });
 
         const accessToken = localStorage.accessToken
-        console.log(accessToken)
         if(accessToken != undefined){
             if(localStorage.type == "school"){
                 window.location.href = "school/dashboard"
@@ -115,7 +114,8 @@ export class AuthSignInComponent implements OnInit {
                     localStorage.setItem("firstname", res.firstname)
                     localStorage.setItem("lastname", res.lastname)
                     localStorage.setItem("email", res.email)
-
+                    localStorage.setItem("userId", res.userId)
+                    localStorage.setItem("detailId", res.detailId)
                     if(res.type == "school"){
                         window.location.href = "school/dashboard"
                     }else{

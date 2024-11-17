@@ -76,4 +76,5 @@ export class SearchSchoolComponent implements OnInit, OnDestroy {
     }
 
     
+    
 }
