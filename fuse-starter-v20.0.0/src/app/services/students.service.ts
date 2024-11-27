@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 import { map } from 'rxjs';
 
 
@@ -15,7 +16,7 @@ export class StudentService {
     public update(data: any, studentId) {
         const headers = new HttpHeaders({ 'Content-Type': 'application/json', 'Accept': 'application/json', 'Access-Control-Allow-Origin': '*' });
 
-        return this.http.put<any>(`http://localhost:3001/api/student/${studentId}`, data, { headers })
+        return this.http.put<any>(`${environment.url}/api/student/${studentId}`, data, { headers })
             .pipe(map(response => {
                 return response;
             }));
@@ -25,7 +26,7 @@ export class StudentService {
     public getCount() {
         const headers = new HttpHeaders({ 'Content-Type': 'application/json', 'Accept': 'application/json', 'Access-Control-Allow-Origin': '*' });
 
-        return this.http.get<any>(`http://localhost:3001/api/student`, { headers })
+        return this.http.get<any>(`${environment.url}/api/student`, { headers })
 
     }
 
