@@ -59,7 +59,13 @@ export class ScholarshipSchoolComponent implements OnInit {
     }
 
     goToAdd() {
-        window.location.href = "school/scholarships/add"
+        this._router.navigate(['school/scholarships/add']);
+    }
+
+    goToEdit(scholarshipId){
+        this._router.navigate(['school/scholarships/update/' + scholarshipId]);
+
+
     }
 
     async getScholarships() {

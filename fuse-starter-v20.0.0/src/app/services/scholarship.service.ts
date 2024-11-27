@@ -12,7 +12,7 @@ export class ScholarshipService {
         private http: HttpClient,
     ) { }
 
-    public create(data: any) {
+    public save(data: any) {
         const headers = new HttpHeaders({ 'Content-Type': 'application/json', 'Accept': 'application/json', 'Access-Control-Allow-Origin': '*' });
 
         return this.http.post<any>(`http://localhost:3001/api/scholarship`, data, { headers })

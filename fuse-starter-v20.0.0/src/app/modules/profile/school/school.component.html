@@ -1,6 +1,5 @@
 <div class="flex w-full flex-auto flex-col">
     <div class="mx-auto flex w-full max-w-screen-xl flex-wrap p-6 md:p-8">
-        <!-- Title and action buttons -->
         <div class="flex w-full items-center justify-between">
             <div>
                 <div class="text-3xl font-semibold leading-8 tracking-tight">
@@ -13,74 +12,69 @@
         </div>
         <div class="flex flex-auto overflow-hidden mt-7 rounded-lg">
             <div class="flex flex-auto flex-col overflow-hidden sm:mb-18 ">
-                <form class="mt-8 grid w-full gap-6 sm:grid-cols-4">
+                <form class="mt-8 grid w-full gap-6 sm:grid-cols-4" [formGroup]="profileForm" >
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                             <mat-label>First Name</mat-label>
-                            <input [formControlName]="'title'" matInput />
+                            <input [formControlName]="'firstname'" matInput />
                         </mat-form-field>
                     </div>
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                             <mat-label>Last Name</mat-label>
-                            <input [formControlName]="'company'" matInput />
+                            <input [formControlName]="'lastname'" matInput />
                         </mat-form-field>
                     </div>
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
-                            <mat-label>Email</mat-label>
-                            <input [formControlName]="'company'" matInput />
+                            <mat-label>Email </mat-label>
+                            <input [formControlName]="'email'" matInput />
                         </mat-form-field>
                     </div>
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                             <mat-label>Phone</mat-label>
-                            <input [formControlName]="'company'" matInput />
+                            <input [formControlName]="'phone'" matInput />
                         </mat-form-field>
                     </div>
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                             <mat-label>University</mat-label>
-                            <input [formControlName]="'company'" matInput />
+                            <input [formControlName]="'university'" matInput />
                         </mat-form-field>
                     </div>
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                             <mat-label>Country</mat-label>
-                            <input [formControlName]="'company'" matInput />
+                            <input [formControlName]="'country'" matInput />
                         </mat-form-field>
                     </div>
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                             <mat-label>Card Number</mat-label>
-                            <input [formControlName]="'company'" matInput type="number"/>
+                            <input maxlength="16" [formControlName]="'cardNumber'" matInput type="text"
+                                restrictNumbers />
                         </mat-form-field>
                     </div>
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                             <mat-label>CVV</mat-label>
-                            <input [formControlName]="'company'" matInput type="number"/>
+                            <input maxlength="3" [formControlName]="'cvv'" matInput restrictNumbers />
                         </mat-form-field>
                     </div>
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                             <mat-label>Expire Date</mat-label>
-                            <input [formControlName]="'company'" matInput type="date"/>
+                            <input [formControlName]="'expirationDate'" matInput type="date" />
                         </mat-form-field>
                     </div>
-                    <div class="sm:col-span-4 flex items-center justify-start">
-                        <button
-                            mat-button
-                            class="bg-custom text-white w-60"
-                        >
+                    <div class="sm:col-span-4 flex items-center justify-end">
+                        <button (click)="update()" mat-button class="bg-custom text-white w-60">
                             Update
                         </button>
-                        <button
-                            class="ml-6 bg-red-500 text-white w-60"
-                            mat-flat-button
-                        >
+                        <!--<button class="ml-6 bg-red-500 text-white w-60" mat-flat-button>
                             Delete Account
-                        </button>
+                        </button>-->
                     </div>
                 </form>
             </div>

@@ -15,7 +15,7 @@
             </div>
         </div>
         <div class="flex flex-auto overflow-hidden mt-7 bg-card rounded-lg">
-            <div class="flex flex-auto flex-col overflow-hidden sm:mb-18 sm:overflow-y-auto">
+            <div class="flex flex-auto flex-col overflow-hidden sm:mb-18 ">
                 <form class="mt-8" [formGroup]="scholarshipForm" #scholarshipFormNgForm="ngForm">
                     <div class="grid grid-cols-2 gap-10 sm:mb-9 sm:grid-cols-2 lg:grid-cols-2 ml-10 mr-10">
                         <div class="flex h-17 flex-col overflow-hidden">
@@ -73,13 +73,39 @@
                                 <mat-label>Country</mat-label>
                                 <select  id="country" matNativeControl [formControlName]="'country'">
                                     <option value=""></option>
+                                    <option value="México">México</option>
                             
                                 </select>
                             </mat-form-field>
                         </div>
-                        
                     </div>
-
+                    <div class="sm:col-span-4 pr-10 flex items-center justify-end">
+                        @if(!updating){
+                            <button
+                                mat-button
+                                class="bg-custom text-white w-60"
+                                (click)="save()"
+                            >
+                                Save
+                            </button>
+                        }
+                        @else{
+                            <button
+                                mat-button
+                                class="bg-custom text-white w-60"
+                                (click)="update()"
+                            >
+                                Update
+                            </button>
+                        }
+                        <button
+                            class="ml-6 bg-gray-200 text-black w-60 border-red"
+                            mat-flat-button
+                            (click)="goToList()"
+                        >
+                            Cancel
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>

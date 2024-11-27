@@ -48,6 +48,11 @@ export default [
                 component: ScholarshipFormComponent,
             },
             {
+                path: 'scholarships/update/:id',
+                pathMatch: 'full',
+                component: ScholarshipFormComponent,
+            },
+            {
                 path: 'downloads',
                 pathMatch: 'full',
                 component: DownloadsSchoolComponent,

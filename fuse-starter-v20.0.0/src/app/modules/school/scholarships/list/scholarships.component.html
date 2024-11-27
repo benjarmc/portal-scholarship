@@ -34,14 +34,14 @@
                                 <div class="mt-4 text-lg font-medium">
                                     {{sc.name}}
                                 </div>
-                                <div class="text-secondary flex items-center text-md leading-5 mt-15">
+                                <div class="text-secondary flex items-center text-sm leading-5 mt-10">
                                     <mat-icon class="text-hint icon-size-5"
                                         [svgIcon]="'heroicons_solid:map-pin'"></mat-icon>
                                     <div class="ml-1.5">
                                         {{sc.city}}, {{sc.state}}, {{sc.country}}
                                     </div>
                                 </div>
-                                <div class="my-6 h-1 w-12 border-t-2"></div>
+                                <div class="my-4 h-1 w-12 border-t-2"></div>
                                 <div class="text-secondary flex items-center text-md leading-5">
                                     <div class="ml-1.5">
                                         Value: {{sc.value}}
@@ -55,6 +55,13 @@
                                 <div class="text-secondary flex items-center text-md leading-5 mt-4">
                                     <div class="ml-1.5">
                                         Due date: {{sc.dueDate}}
+                                    </div>
+                                </div>
+                                <div class="text-secondary flex items-center text-md leading-5 mt-4">
+                                    <div class="ml-1.5">
+                                        <button (click)="goToEdit(sc.ROWID)" type="button" class="text-blue-500 bg-white border border-blue-300 focus:outline-none hover:bg-blue-100 focus:ring-4 focus:ring-blue-100 font-small rounded-lg text-sm px-3 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700">
+                                            View details
+                                        </button>
                                     </div>
                                 </div>
                             </div>

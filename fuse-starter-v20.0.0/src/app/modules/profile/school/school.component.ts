@@ -21,6 +21,10 @@ import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { fuseAnimations } from '@fuse/animations';
 import { FuseAlertComponent } from '@fuse/components/alert';
+import { NumberRestricDirective } from '../../../../@fuse/directives/restrictNumber.directive';
+import { UserService } from 'app/services/user.service';
+import Swal from 'sweetalert2';
+import { SchoolService } from 'app/services/school.service';
 
 @Component({
     selector: 'profile-school',
@@ -40,14 +44,16 @@ import { FuseAlertComponent } from '@fuse/components/alert';
         MatInputModule,
         FormsModule,
         ReactiveFormsModule,
-        RouterLink
+        RouterLink,
+        NumberRestricDirective
     ],
+
 })
 export class ProfileSchoolComponent implements OnInit, OnDestroy {
-    @ViewChild('supportNgForm') supportNgForm: NgForm;
+    //@ViewChild('profileNgForm') profileNgForm: NgForm;
 
     alert: any;
-    supportForm: UntypedFormGroup;
+    profileForm: UntypedFormGroup;
 
     /**
      * Constructor
@@ -55,7 +61,22 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
     constructor(
         private _router: Router,
         private _formBuilder: UntypedFormBuilder,
-    ) { }
+        private userService: UserService,
+        private schoolService: SchoolService
+    ) {
+        this.profileForm = this._formBuilder.group({
+            firstname: ['', Validators.required],
+            lastname: ['', Validators.required],
+            email: ['', [Validators.required, Validators.email]],
+            phone: ['', []],
+            university: ['',[]],
+            country: ['',[]],
+            cardNumber: ['',[]],
+            cvv: ['',[]],
+            expirationDate: ['',[]],
+
+        });
+    }
 
     /**
      * On init
@@ -63,12 +84,7 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
     ngOnInit(): void {
         // Get the data
         // Attach SVG fill fixer to all ApexCharts
-        this.supportForm = this._formBuilder.group({
-            name: ['', Validators.required],
-            email: ['', [Validators.required, Validators.email]],
-            subject: ['', Validators.required],
-            message: ['', Validators.required],
-        });
+        this.setUser()
     }
 
     /**
@@ -78,35 +94,77 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
         // Unsubscribe from all subscriptions
     }
 
-    /**
-     * Clear the form
-     */
-    clearForm(): void {
-        // Reset the form
-        this.supportNgForm.resetForm();
+
+    setUser() {
+        this.userService.getById(localStorage.userId).subscribe((res) => {
+            this.profileForm.controls['firstname'].setValue(res.firstname == null ? "" : res.firstname);
+            this.profileForm.controls['lastname'].setValue(res.lastname == null ? "" : res.lastname);
+            this.profileForm.controls['email'].setValue(res.email == null ? "" : res.email);
+            this.profileForm.controls['phone'].setValue(res.phone == null ? "" : res.phone);
+            this.profileForm.controls['university'].setValue(res.university == null ? "" : res.university);
+            this.profileForm.controls['country'].setValue(res.country == null ? "" : res.country);
+            this.profileForm.controls['cardNumber'].setValue(res.cardNumber == null ? "" : res.cardNumber);
+            this.profileForm.controls['cvv'].setValue(res.cvv == null ? "" : res.cvv);
+            this.profileForm.controls['expirationDate'].setValue(res.expirationDate == null ? null : res.expirationDate);
+        }, error => {
+            Swal.fire({
+                icon: 'error',
+                title: 'An error occurred while obtaining information',
+                text: error.error.message,
+                confirmButtonColor: '#2962ff',
+            });
+        })
     }
 
-    /**
-     * Send the form
-     */
-    sendForm(): void {
-        // Send your form here using an http request
-        console.log('Your message has been sent!');
+    update(){
+        if (this.profileForm.valid) {
+            const user = {
+                "firstname": this.profileForm.controls['firstname'].value,
+                "lastname": this.profileForm.controls['lastname'].value,
+                "email": this.profileForm.controls['email'].value,
+                "phone": this.profileForm.controls['phone'].value,
+            }
 
-        // Show a success message (it can also be an error message)
-        // and remove it after 5 seconds
-        this.alert = {
-            type: 'success',
-            message:
-                'Your request has been delivered! A member of our support staff will respond as soon as possible.',
-        };
+            this.userService.update(user, localStorage.userId).subscribe(() => {
+                const userSchool = {
+                    "university": this.profileForm.controls['university'].value == null || this.profileForm.controls['university'].value == undefined ? "" : this.profileForm.controls['university'].value,
+                    "country": this.profileForm.controls['country'].value == null || this.profileForm.controls['country'].value == undefined ? "" : this.profileForm.controls['country'].value, 
+                    "cardNumber": this.profileForm.controls['cardNumber'].value == null || this.profileForm.controls['cardNumber'].value == undefined ? "" : this.profileForm.controls['cardNumber'].value,
+                    "cvv": this.profileForm.controls['cvv'].value == null || this.profileForm.controls['cvv'].value == undefined ? "" : this.profileForm.controls['cvv'].value,
+                }
 
-        setTimeout(() => {
-            this.alert = null;
-        }, 7000);
+                console.log(this.profileForm.controls['expirationDate'].value)
+                if(this.profileForm.controls['expirationDate'].value != null || this.profileForm.controls['expirationDate'].value != undefined){
+                    userSchool["expirationDate"] = this.profileForm.controls['expirationDate'].value
+                }
 
-        // Clear the form
-        this.clearForm();
+                this.schoolService.update(userSchool, localStorage.detailId).subscribe(() => {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Record updated successfully',
+                        confirmButtonColor: '#2962ff',
+                    });
+                }, error => {
+                    console.log(error)
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error updating record',
+                        text: error.error.message,
+                        confirmButtonColor: '#2962ff',
+                    });
+                })
+                
+
+            }, error => {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error updating record',
+                    text: error.error.message,
+                    confirmButtonColor: '#2962ff',
+                });
+            });
+
+        }
     }
 
 
