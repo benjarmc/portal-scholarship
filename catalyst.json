@@ -1,0 +1,6 @@
+{
+  "client": {
+    "source": "fuse-starter-v20.0.0",
+    "plugin": "zcatalyst-cli-plugin-angular"
+  }
+}
