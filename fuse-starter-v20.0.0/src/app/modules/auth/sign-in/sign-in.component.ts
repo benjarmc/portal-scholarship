@@ -77,9 +77,11 @@ export class AuthSignInComponent implements OnInit {
         const accessToken = localStorage.accessToken
         if(accessToken != undefined){
             if(localStorage.type == "school"){
-                window.location.href = "school/dashboard"
+                //window.location.href = "school/dashboard"
+                this._router.navigate(['school/dashboard']);
             }else{
-                window.location.href = "student/dashboard"
+                //window.location.href = "student/dashboard"
+                this._router.navigate(['school/dashboard']);
             }
 
         }

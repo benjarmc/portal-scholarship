@@ -34,10 +34,6 @@
                         ],
                         "assets": [
                             {
-                                "glob": "**/*",
-                                "input": "public"
-                            },
-                            {
                                 "glob": "_redirects",
                                 "input": "src",
                                 "output": "/"
@@ -61,7 +57,8 @@
                     "configurations": {
                         "production": {
                             "assets": [
-                                "src/.htaccess"
+                                "src/.htaccess",
+                                "src/public"
                             ],
                             "budgets": [
                                 {
@@ -78,6 +75,9 @@
                             "outputHashing": "all"
                         },
                         "development": {
+                            "assets": [
+                                "src/public"
+                            ],
                             "optimization": false,
                             "extractLicenses": false,
                             "sourceMap": true,

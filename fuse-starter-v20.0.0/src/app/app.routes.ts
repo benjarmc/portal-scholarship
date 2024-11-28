@@ -80,7 +80,7 @@ export const appRoutes: Route[] = [
             { path: 'common', loadChildren: () => import('app/modules/common/common.routes') },
             { path: 'profile', loadChildren: () => import('app/modules/profile/profile.routes') }
 
-            
+
         ]
     },
     {

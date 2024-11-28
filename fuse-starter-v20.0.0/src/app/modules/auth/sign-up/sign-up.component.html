@@ -4,7 +4,7 @@
         <div class="mx-auto w-full max-w-80 sm:mx-0 sm:w-80">
             <!-- Logo -->
             <div class="w-12">
-                <img src="logo.jpg" />
+                <img src="public/logo.jpg" alt="Logo"/>
             </div>
 
             <!-- Title -->
@@ -30,12 +30,12 @@
                 <!-- Name field -->
                 <div class="columns-2 mb-12 h-16 ">
                     <button (click)="toggleType('student')" type="button" [ngClass]="{ '!border-2': selectedStudent, '!border-blue-900': selectedStudent}"  class="border w-full rounded-md place-content-center"   style="min-height: 100px !important; display: flex; position: relative; align-items: center; flex-direction: column;"  >
-                        <img src="student.svg" alt="" style="width: 50px; height: 50px;" class="">
+                        <img src="public/student.svg" alt="" style="width: 50px; height: 50px;" class="">
                         Student
                     </button>
-                    
+
                     <button (click)="toggleType('school')" type="button" [ngClass]="{ '!border-2': selectedSchool, '!border-blue-900': selectedSchool}"  class="border  w-full rounded-md place-content-center"   style="min-height: 100px !important; display: flex; position: relative; align-items: center; flex-direction: column;" >
-                        <img src="university.svg" alt="" style="width: 50px; height: 50px;">
+                        <img src="public/university.svg" alt="" style="width: 50px; height: 50px;">
                         University
                     </button>
                 </div>

@@ -14,19 +14,19 @@ export class IconsService {
         // Register icon sets
         matIconRegistry.addSvgIconSet(
             domSanitizer.bypassSecurityTrustResourceUrl(
-                'icons/material-twotone.svg'
+                'public/icons/material-twotone.svg'
             )
         );
         matIconRegistry.addSvgIconSetInNamespace(
             'mat_outline',
             domSanitizer.bypassSecurityTrustResourceUrl(
-                'icons/material-outline.svg'
+                'public/icons/material-outline.svg'
             )
         );
         matIconRegistry.addSvgIconSetInNamespace(
             'mat_solid',
             domSanitizer.bypassSecurityTrustResourceUrl(
-                'icons/material-solid.svg'
+                'public/icons/material-solid.svg'
             )
         );
         matIconRegistry.addSvgIconSetInNamespace(
@@ -36,19 +36,19 @@ export class IconsService {
         matIconRegistry.addSvgIconSetInNamespace(
             'heroicons_outline',
             domSanitizer.bypassSecurityTrustResourceUrl(
-                'icons/heroicons-outline.svg'
+                'public/icons/heroicons-outline.svg'
             )
         );
         matIconRegistry.addSvgIconSetInNamespace(
             'heroicons_solid',
             domSanitizer.bypassSecurityTrustResourceUrl(
-                'icons/heroicons-solid.svg'
+                'public/icons/heroicons-solid.svg'
             )
         );
         matIconRegistry.addSvgIconSetInNamespace(
             'heroicons_mini',
             domSanitizer.bypassSecurityTrustResourceUrl(
-                'icons/heroicons-mini.svg'
+                'public/icons/heroicons-mini.svg'
             )
         );
     }
