@@ -1,5 +1,5 @@
 {
-    "name": "fuse-angular",
+    "name": "angular-app",
     "version": "20.0.0",
     "description": "Fuse - Angular Admin Template and Starter Project",
     "author": "https://themeforest.net/user/srcn",
@@ -65,6 +65,7 @@
         "prettier-plugin-organize-imports": "3.2.4",
         "prettier-plugin-tailwindcss": "0.6.1",
         "tailwindcss": "3.4.3",
-        "typescript": "5.4.5"
+        "typescript": "5.4.5",
+        "zcatalyst-cli-plugin-angular": "latest"
     }
 }
