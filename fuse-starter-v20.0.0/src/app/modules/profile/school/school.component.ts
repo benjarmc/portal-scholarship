@@ -13,12 +13,11 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { Router } from '@angular/router';
+import { Router, RouterLink} from '@angular/router';
 import { ApexOptions, NgApexchartsModule } from 'ng-apexcharts';
 import { Subject, takeUntil } from 'rxjs';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { RouterLink } from '@angular/router';
 import { fuseAnimations } from '@fuse/animations';
 import { FuseAlertComponent } from '@fuse/components/alert';
 import { NumberRestricDirective } from '../../../../@fuse/directives/restrictNumber.directive';
@@ -59,10 +58,10 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
      * Constructor
      */
     constructor(
-        private _router: Router,
-        private _formBuilder: UntypedFormBuilder,
-        private userService: UserService,
-        private schoolService: SchoolService
+        private readonly _router: Router,
+        private readonly _formBuilder: UntypedFormBuilder,
+        private readonly userService: UserService,
+        private readonly schoolService: SchoolService
     ) {
         this.profileForm = this._formBuilder.group({
             firstname: ['', Validators.required],
@@ -97,15 +96,15 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
 
     setUser() {
         this.userService.getById(localStorage.userId).subscribe((res) => {
-            this.profileForm.controls['firstname'].setValue(res.firstname == null ? "" : res.firstname);
-            this.profileForm.controls['lastname'].setValue(res.lastname == null ? "" : res.lastname);
-            this.profileForm.controls['email'].setValue(res.email == null ? "" : res.email);
-            this.profileForm.controls['phone'].setValue(res.phone == null ? "" : res.phone);
-            this.profileForm.controls['university'].setValue(res.university == null ? "" : res.university);
-            this.profileForm.controls['country'].setValue(res.country == null ? "" : res.country);
-            this.profileForm.controls['cardNumber'].setValue(res.cardNumber == null ? "" : res.cardNumber);
-            this.profileForm.controls['cvv'].setValue(res.cvv == null ? "" : res.cvv);
-            this.profileForm.controls['expirationDate'].setValue(res.expirationDate == null ? null : res.expirationDate);
+            this.profileForm.controls['firstname'].setValue(res.firstname ?? "");
+            this.profileForm.controls['lastname'].setValue(res.lastname ?? "");
+            this.profileForm.controls['email'].setValue(res.email ?? "");
+            this.profileForm.controls['phone'].setValue(res.phone ?? "");
+            this.profileForm.controls['university'].setValue(res.university ?? "");
+            this.profileForm.controls['country'].setValue(res.country ?? "");
+            this.profileForm.controls['cardNumber'].setValue(res.cardNumber ?? "");
+            this.profileForm.controls['cvv'].setValue(res.cvv ?? "");
+            this.profileForm.controls['expirationDate'].setValue(res.expirationDate ?? null);
         }, error => {
             Swal.fire({
                 icon: 'error',
@@ -127,10 +126,10 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
 
             this.userService.update(user, localStorage.userId).subscribe(() => {
                 const userSchool = {
-                    "university": this.profileForm.controls['university'].value == null || this.profileForm.controls['university'].value == undefined ? "" : this.profileForm.controls['university'].value,
-                    "country": this.profileForm.controls['country'].value == null || this.profileForm.controls['country'].value == undefined ? "" : this.profileForm.controls['country'].value, 
-                    "cardNumber": this.profileForm.controls['cardNumber'].value == null || this.profileForm.controls['cardNumber'].value == undefined ? "" : this.profileForm.controls['cardNumber'].value,
-                    "cvv": this.profileForm.controls['cvv'].value == null || this.profileForm.controls['cvv'].value == undefined ? "" : this.profileForm.controls['cvv'].value,
+                    "university": this.profileForm.controls['university'].value ?? "",
+                    "country": this.profileForm.controls['country'].value ?? "",
+                    "cardNumber": this.profileForm.controls['cardNumber'].value ?? "",
+                    "cvv": this.profileForm.controls['cvv'].value ?? "",
                 }
 
                 console.log(this.profileForm.controls['expirationDate'].value)
@@ -153,7 +152,7 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
                         confirmButtonColor: '#2962ff',
                     });
                 })
-                
+
 
             }, error => {
                 Swal.fire({

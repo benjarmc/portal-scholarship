@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import {Component, OnInit, ViewChild, ViewEncapsulation} from '@angular/core';
 import {
     FormControl,
     FormsModule,
@@ -8,17 +8,16 @@ import {
     UntypedFormGroup,
     Validators,
 } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { fuseAnimations } from '@fuse/animations';
-import { FuseAlertComponent, FuseAlertType } from '@fuse/components/alert';
-import { AuthService } from 'app/core/auth/auth.service';
-import { AuthenticationService } from 'app/services/authentication.service';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatIconModule} from '@angular/material/icon';
+import {MatInputModule} from '@angular/material/input';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
+import {fuseAnimations} from '@fuse/animations';
+import {FuseAlertComponent, FuseAlertType} from '@fuse/components/alert';
+import {AuthenticationService} from 'app/services/authentication.service';
 
 @Component({
     selector: 'auth-sign-in',
@@ -42,6 +41,7 @@ import { AuthenticationService } from 'app/services/authentication.service';
 export class AuthSignInComponent implements OnInit {
     @ViewChild('signInNgForm') signInNgForm: NgForm;
 
+    // Alert configuration
     alert: { type: FuseAlertType; message: string } = {
         type: 'success',
         message: '',
@@ -57,99 +57,115 @@ export class AuthSignInComponent implements OnInit {
         private _authService: AuthenticationService,
         private _formBuilder: UntypedFormBuilder,
         private _router: Router
-    ) { }
-
-    // -----------------------------------------------------------------------------------------------------
-    // @ Lifecycle hooks
-    // -----------------------------------------------------------------------------------------------------
+    ) {}
 
     /**
-     * On init
+     * Lifecycle hook: OnInit
      */
     ngOnInit(): void {
-        // Create the form
+        this.initForm();
+        this.checkExistingSession();
+    }
+
+    /**
+     * Initialize the sign-in form
+     */
+    private initForm(): void {
         this.signInForm = this._formBuilder.group({
             email: new FormControl('', [Validators.required, Validators.email]),
             password: new FormControl('', [Validators.required]),
-            rememberMe: [''],
+            rememberMe: new FormControl(false),
         });
+    }
 
-        const accessToken = localStorage.accessToken
-        if(accessToken != undefined){
-            if(localStorage.type == "school"){
-                //window.location.href = "school/dashboard"
-                this._router.navigate(['school/dashboard']);
-            }else{
-                //window.location.href = "student/dashboard"
-                this._router.navigate(['school/dashboard']);
-            }
+    /**
+     * Check for an existing session and redirect if a token is found
+     */
+    private checkExistingSession(): void {
+        const accessToken = localStorage.getItem('accessToken');
+        const userType = localStorage.getItem('type');
 
+        if (accessToken) {
+            this.redirectUser(userType);
         }
     }
 
-    // -----------------------------------------------------------------------------------------------------
-    // @ Public methods
-    // -----------------------------------------------------------------------------------------------------
+    /**
+     * Redirect the user based on their type
+     */
+    private redirectUser(userType: string | null): void {
+        const routes: { [key: string]: string } = {
+            school: 'school/dashboard',
+            admin: 'admin/dashboard',
+            student: 'student/dashboard',
+        };
+
+        const route = routes[userType || 'school'] || 'school/dashboard';
+        this._router.navigate([route]);
+    }
 
     /**
-     * Sign in
+     * Handle sign-in form submission
      */
     signIn(): void {
-        // Return if the form is invalid
         if (this.signInForm.invalid) {
             return;
         }
 
-        // Disable the form
         this.signInForm.disable();
-
-        // Hide the alert
         this.showAlert = false;
 
-        const credentials = this.signInForm.value;
-        // Sign in
-        this._authService.signIn(credentials.email, credentials.password).subscribe({
-            next: (res: any) => {
-                if (res.token) {
-                    localStorage.setItem("accessToken", res.token)
-                    localStorage.setItem("type", res.type)
-                    localStorage.setItem("firstname", res.firstname)
-                    localStorage.setItem("lastname", res.lastname)
-                    localStorage.setItem("email", res.email)
-                    localStorage.setItem("userId", res.userId)
-                    localStorage.setItem("detailId", res.detailId)
-                    if(res.type == "school"){
-                        window.location.href = "school/dashboard"
-                    }else{
-                        window.location.href = "student/dashboard"
+        const { email, password } = this.signInForm.value;
 
-                    }
-                }
-            },
-            error: (err: any) => {
-                // Re-enable the form
-                this.signInForm.enable();
+        this._authService.signIn(email, password).subscribe({
+            next: (res) => this.handleSignInSuccess(res),
+            error: (err) => this.handleSignInError(err),
+        });
+    }
 
-                // Reset the form
-                this.signInNgForm.resetForm();
+    /**
+     * Handle successful sign-in
+     */
+    private handleSignInSuccess(res: any): void {
+        this.storeUserData(res);
+        this.redirectUser(res.type);
+    }
 
-                // Set the alert
-                this.alert = {
-                    type: 'error',
-                    message: err.error.message,
-                };
+    /**
+     * Store user data in localStorage
+     */
+    private storeUserData(res: any): void {
+        const userData = {
+            accessToken: res.token,
+            type: res.type,
+            firstname: res.firstname,
+            lastname: res.lastname,
+            email: res.email,
+            userId: res.userId,
+            detailId: res.detailId,
+        };
 
-                // Show the alert
-                this.showAlert = true;
+        Object.entries(userData).forEach(([key, value]) => {
+            localStorage.setItem(key, value);
+        });
+    }
 
-                setTimeout(() => {
-                    this.showAlert = false;
-                }, 2000);
+    /**
+     * Handle sign-in error
+     */
+    private handleSignInError(err: any): void {
+        this.signInForm.enable();
+        this.signInNgForm.resetForm();
 
-            }
-        }
+        this.alert = {
+            type: 'error',
+            message: err.error?.message || 'An unexpected error occurred.',
+        };
 
+        this.showAlert = true;
 
-        );
+        setTimeout(() => {
+            this.showAlert = false;
+        }, 2000);
     }
 }
