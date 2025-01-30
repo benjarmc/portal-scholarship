@@ -1,6 +1,6 @@
 export const environment = {
-    production: false,
-    url: 'http://localhost:3001',
+    production: true,
+    url: 'https://scholarship-api-10089588563.development.catalystappsail.com',
     battuta_key: "00000000000000000000000000000000",
     battuta_url: "http://battuta.medunes.net/api/"
 
