@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { CommonModule, DecimalPipe } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -16,10 +16,14 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CountryService } from 'app/services/country.service';
 import { ScholarshipService } from 'app/services/scholarship.service';
 import { ApexOptions, NgApexchartsModule } from 'ng-apexcharts';
+import { NgSelectModule } from "@ng-select/ng-select";
+
 import { Subject, takeUntil } from 'rxjs';
 import Swal from 'sweetalert2';
+import { NumberRestricDirective } from '@fuse/directives/restrictNumber.directive';
 @Component({
     selector: 'scholarships-form-school',
     templateUrl: 'scholarshipsForm.component.html',
@@ -37,7 +41,11 @@ import Swal from 'sweetalert2';
         ReactiveFormsModule,
         FormsModule,
         MatInputModule,
-        MatSelectModule
+        MatSelectModule,
+        CommonModule,
+        NgSelectModule,
+        NumberRestricDirective,
+        
     ],
 })
 export class ScholarshipFormComponent implements OnInit, OnDestroy {
@@ -46,6 +54,13 @@ export class ScholarshipFormComponent implements OnInit, OnDestroy {
     scholarshipForm: UntypedFormGroup;
     scholarshipId: any = undefined;
     updating: boolean = false;
+    watch: boolean = false;
+
+    countries: any
+    states: any
+    cities: any
+
+
     /**
      * Constructor
      */
@@ -53,7 +68,8 @@ export class ScholarshipFormComponent implements OnInit, OnDestroy {
         private _router: Router,
         private _formBuilder: UntypedFormBuilder,
         private activeRoute: ActivatedRoute,
-        private scholarshipService: ScholarshipService
+        private scholarshipService: ScholarshipService,
+        private countryService: CountryService
 
     ) {
         this.scholarshipForm = this._formBuilder.group({
@@ -74,10 +90,15 @@ export class ScholarshipFormComponent implements OnInit, OnDestroy {
      * On init
      */
     ngOnInit(): void {
+        this.populateCountries()
         this.activeRoute.params.subscribe((res: any) => {
             this.scholarshipId = res['id'];
             if (this.scholarshipId !== undefined) {
                 this.updating = true;
+
+                if(this._router.url.includes("watch")){
+                    this.watch = true
+                }
                 this.setScholarshipById(this.scholarshipId);
             }
         });
@@ -99,7 +120,7 @@ export class ScholarshipFormComponent implements OnInit, OnDestroy {
 
     setScholarshipById(scholarshipId: number) {
         this.scholarshipService.getById(scholarshipId).subscribe((res) => {
-            if(res.length > 0){
+            if (res.length > 0) {
                 const scData = res[0].scholarships
 
                 this.scholarshipForm.controls['name'].setValue(scData.name);
@@ -112,7 +133,7 @@ export class ScholarshipFormComponent implements OnInit, OnDestroy {
                 this.scholarshipForm.controls['state'].setValue(scData.state);
                 this.scholarshipForm.controls['country'].setValue(scData.country);
             }
-        },error => {
+        }, error => {
             Swal.fire({
                 icon: 'error',
                 title: 'An error occurred while obtaining information',
@@ -120,7 +141,7 @@ export class ScholarshipFormComponent implements OnInit, OnDestroy {
                 confirmButtonColor: '#2962ff',
             });
         })
-        
+
     }
 
     save() {
@@ -190,4 +211,38 @@ export class ScholarshipFormComponent implements OnInit, OnDestroy {
             });
         }
     }
+
+    populateCountries() {
+        this.countryService.getCountries().subscribe((res) => {
+            this.countries = res
+        })
+    }
+
+    onSelectCountry() {
+        const countryCode = this.scholarshipForm.controls['country'].value
+
+        this.countryService.getStates(countryCode).subscribe((res:any) => {
+            this.states = res.map((res) => {
+                return {name: res.region}
+            })
+        })
+
+
+    }
+
+    onSelectState() {
+        const countryCode = this.scholarshipForm.controls['country'].value
+        const stateCode = this.scholarshipForm.controls['state'].value != null ? this.scholarshipForm.controls['state'].value.substring(0, 3) : ""
+        this.countryService.getCities(countryCode, stateCode).subscribe((res:any) => {
+
+            if(res.length == 0){
+                this.cities = this.states
+            }else{
+                this.cities = res.map((res) => {
+                    return {name: res.city}
+                })
+            }
+        })
+    }
+
 }

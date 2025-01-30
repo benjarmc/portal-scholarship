@@ -50,4 +50,18 @@ export class ScholarshipService {
 
     }
 
+    public getCount() {
+        const headers = new HttpHeaders({ 'Content-Type': 'application/json', 'Accept': 'application/json', 'Access-Control-Allow-Origin': '*' });
+
+        return this.http.get<any>(`${environment.url}/api/scholarship`, { headers })
+
+    }
+
+    public search(data: any) {
+        const headers = new HttpHeaders({ 'Content-Type': 'application/json', 'Accept': 'application/json', 'Access-Control-Allow-Origin': '*' });
+
+        return this.http.post<any>(`${environment.url}/api/scholarship/search`, data, { headers })
+
+    }
+
 }

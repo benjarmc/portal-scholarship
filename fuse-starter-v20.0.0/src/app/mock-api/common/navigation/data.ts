@@ -16,13 +16,6 @@ export const studentNavigation: FuseNavigationItem[] = [
                 link: 'student/dashboard'
             },
             {
-                id: 'scholarship',
-                title: 'My scholarships',
-                type: 'basic',
-                icon: 'heroicons_outline:banknotes',
-                link: 'student/scholarships'
-            },
-            {
                 id: 'search',
                 title: 'Schoolarship search',
                 type: 'basic',

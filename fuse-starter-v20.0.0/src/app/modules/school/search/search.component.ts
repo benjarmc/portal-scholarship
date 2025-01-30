@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { CommonModule, DecimalPipe } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -17,6 +17,8 @@ import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
 import { ApexOptions, NgApexchartsModule } from 'ng-apexcharts';
 import { Subject, takeUntil } from 'rxjs';
+import { CountryService } from 'app/services/country.service';
+import { CatalogService } from 'app/services/catalog.service';
 
 @Component({
     selector: 'search-school',
@@ -34,19 +36,28 @@ import { Subject, takeUntil } from 'rxjs';
         MatTooltipModule,
         DecimalPipe,
         ReactiveFormsModule,
-        FormsModule
+        FormsModule,
+        CommonModule,
     ],
 })
 export class SearchSchoolComponent implements OnInit, OnDestroy {
     @ViewChild('searchNgForm') searchNgForm: NgForm;
     
     searchForm: UntypedFormGroup;
+    countries: any
+    genders: any
+    ages: any
+    studyLevels: any
+    studyAreas: any
+
     /**
      * Constructor
      */
     constructor(
         private _router: Router,
         private _formBuilder: UntypedFormBuilder,
+        private countryService: CountryService,
+        private catalogService: CatalogService
 
     ) {}
 
@@ -54,14 +65,19 @@ export class SearchSchoolComponent implements OnInit, OnDestroy {
      * On init
      */
     ngOnInit(): void {
+        this.populateCountries()
+        this.populateAges()
+        this.populateGenders()
+        this.populateStudyareas()
+        this.populateStudylevels()
         this.searchForm = this._formBuilder.group({
-            citizenship: new FormControl('', [Validators.required, ]),
-            location: new FormControl('', [Validators.required]),
-            gender: new FormControl('', [Validators.required]),
-            age: new FormControl('', [Validators.required]),
-            studyArea: new FormControl('', [Validators.required]),
-            studyLevel: new FormControl('', [Validators.required]),
-            startDate: new FormControl('', [Validators.required]),
+            citizenship: new FormControl('', [, ]),
+            location: new FormControl('', []),
+            gender: new FormControl('', []),
+            age: new FormControl('', []),
+            studyArea: new FormControl('', []),
+            studyLevel: new FormControl('', []),
+            startDate: new FormControl('', []),
         });
         // Get the data
         // Attach SVG fill fixer to all ApexCharts
@@ -75,6 +91,35 @@ export class SearchSchoolComponent implements OnInit, OnDestroy {
         // Unsubscribe from all subscriptions
     }
 
+    populateCountries() {
+        this.countryService.getCountries().subscribe((res) => {
+            this.countries = res
+        })
+    }
+
+    populateGenders() {
+        this.catalogService.getGenders().subscribe((res) => {
+            this.genders = res
+        })
+    }
+
+    populateAges() {
+        this.catalogService.getAges().subscribe((res) => {
+            this.ages = res
+        })
+    }
+
+    populateStudylevels() {
+        this.catalogService.getStudyLevel().subscribe((res) => {
+            this.studyLevels = res
+        })
+    }
+
+    populateStudyareas() {
+        this.catalogService.getStudyArea().subscribe((res) => {
+            this.studyAreas = res
+        })
+    }
     
     
 }

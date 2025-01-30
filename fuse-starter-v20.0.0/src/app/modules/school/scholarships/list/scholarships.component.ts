@@ -64,8 +64,6 @@ export class ScholarshipSchoolComponent implements OnInit {
 
     goToEdit(scholarshipId){
         this._router.navigate(['school/scholarships/update/' + scholarshipId]);
-
-
     }
 
     async getScholarships() {

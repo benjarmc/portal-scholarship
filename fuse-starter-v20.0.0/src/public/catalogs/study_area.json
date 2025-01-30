@@ -1,0 +1,44 @@
+[
+    {
+        "name": "Art"
+    },
+    {
+        "name": "Business"
+    },
+    {
+        "name": "Communications"
+    }, 
+    {
+        "name": "Computer science"
+    },
+    {
+        "name": "Education"
+    },
+    {
+        "name": "Engineering"
+    },
+    {
+        "name": "Hospitality"
+    },
+    {
+        "name": "Law"
+    },
+    {
+        "name": "Liberal arts"
+    },
+    {
+        "name": "Math"
+    },
+    {
+        "name": "Medicine"
+    },
+    {
+        "name": "Other"
+    },
+    {
+        "name": "Pharmacy"
+    },
+    {
+        "name": "Science"
+    }
+]

@@ -60,6 +60,7 @@ export class DashboardSchoolComponent implements OnInit, OnDestroy {
         // Get the data
         // Attach SVG fill fixer to all ApexCharts
         await this.getScholarships()
+        
         await this.getCount()
     }
 

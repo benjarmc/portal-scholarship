@@ -47,7 +47,7 @@
                         <div class="flex h-17 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
                                 <mat-label>Quantity</mat-label>
-                                <input type="number" id="quantity" matInput [formControlName]="'quantity'" />
+                                <input type="number" id="quantity" matInput [formControlName]="'quantity'" restrictNumbers />
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 flex-col overflow-hidden">
@@ -58,46 +58,54 @@
                         </div>
                         <div class="flex h-17 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
-                                <mat-label>City</mat-label>
-                                <input id="city" matInput [formControlName]="'city'" />
+                                <mat-label>Country</mat-label>
+                                <select id="country" matNativeControl [formControlName]="'country'" (change)="onSelectCountry()">
+                                    <option value=""></option>
+                                    <option *ngFor="let country of countries" [value]="country.code">{{country.name}}</option> 
+                                </select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
                                 <mat-label>State</mat-label>
-                                <input id="state" matInput [formControlName]="'state'" />
+                                <select matNativeControl id="state" [formControlName]="'state'" (change)="onSelectState()">
+                                    <option value=""></option>
+                                    <option *ngFor="let state of states" [value]="state.name">{{state.name}}</option> 
+                                </select>
                             </mat-form-field>
-                        </div>
+                        </div>  
                         <div class="flex h-17 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
-                                <mat-label>Country</mat-label>
-                                <select  id="country" matNativeControl [formControlName]="'country'">
+                                <mat-label>City</mat-label>
+                                <select matNativeControl id="city" [formControlName]="'city'">
                                     <option value=""></option>
-                                    <option value="México">México</option>
-                            
+                                    <option *ngFor="let city of cities" [value]="city.name">{{city.name}}</option> 
                                 </select>
                             </mat-form-field>
                         </div>
                     </div>
                     <div class="sm:col-span-4 pr-10 flex items-center justify-end">
-                        @if(!updating){
-                            <button
-                                mat-button
-                                class="bg-custom text-white w-60"
-                                (click)="save()"
-                            >
-                                Save
-                            </button>
+                        @if(!watch){
+                            @if(!updating){
+                                <button
+                                    mat-button
+                                    class="bg-custom text-white w-60"
+                                    (click)="save()"
+                                >
+                                    Save
+                                </button>
+                            }
+                            @else{
+                                <button
+                                    mat-button
+                                    class="bg-custom text-white w-60"
+                                    (click)="update()"
+                                >
+                                    Update
+                                </button>
+                            }
                         }
-                        @else{
-                            <button
-                                mat-button
-                                class="bg-custom text-white w-60"
-                                (click)="update()"
-                            >
-                                Update
-                            </button>
-                        }
+                        
                         <button
                             class="ml-6 bg-gray-200 text-black w-60 border-red"
                             mat-flat-button

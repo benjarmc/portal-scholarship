@@ -53,6 +53,11 @@ export default [
                 component: ScholarshipFormComponent,
             },
             {
+                path: 'scholarships/watch/:id',
+                pathMatch: 'full',
+                component: ScholarshipFormComponent,
+            },
+            {
                 path: 'downloads',
                 pathMatch: 'full',
                 component: DownloadsSchoolComponent,

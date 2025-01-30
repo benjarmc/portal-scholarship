@@ -18,37 +18,55 @@
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
                                 <mat-label>Citizenship</mat-label>
-                                <input id="citizenship" matInput [formControlName]="'citizenship'" />
+                                <select id="citizenship" matNativeControl [formControlName]="'citizenship'" >
+                                    <option value=""></option>
+                                    <option *ngFor="let country of countries" [value]="country.code">{{country.name}}</option> 
+                                </select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
                                 <mat-label>Location</mat-label>
-                                <input id="location" matInput [formControlName]="'location'" />
+                                <select id="location" matNativeControl [formControlName]="'location'" >
+                                    <option value=""></option>
+                                    <option *ngFor="let country of countries" [value]="country.code">{{country.name}}</option> 
+                                </select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
                                 <mat-label>Gender</mat-label>
-                                <input id="gender" matInput [formControlName]="'gender'" />
+                                <select id="gender" matNativeControl [formControlName]="'gender'" >
+                                    <option value=""></option>
+                                    <option *ngFor="let gender of genders" [value]="gender.name">{{gender.name}}</option> 
+                                </select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
                                 <mat-label>Age</mat-label>
-                                <input id="age" matInput [formControlName]="'age'" />
+                                <select id="age" matNativeControl [formControlName]="'age'" >
+                                    <option value=""></option>
+                                    <option *ngFor="let age of ages" [value]="age.name">{{age.name}}</option>
+                                </select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
                                 <mat-label>Area of study</mat-label>
-                                <input id="studyArea" matInput [formControlName]="'studyArea'" />
+                                <select id="studyArea" matNativeControl [formControlName]="'studyArea'" >
+                                    <option value=""></option>
+                                    <option *ngFor="let studyArea of studyAreas" [value]="studyArea.name">{{studyArea.name}}</option>
+                                </select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
                                 <mat-label>Level of study</mat-label>
-                                <input id="studyLevel" matInput [formControlName]="'studyLevel'" />
+                                <select id="studyLevel" matNativeControl [formControlName]="'studyLevel'" >
+                                    <option value=""></option>
+                                    <option *ngFor="let studyLevel of studyLevels" [value]="studyLevel.name">{{studyLevel.name}}</option>
+                                </select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">

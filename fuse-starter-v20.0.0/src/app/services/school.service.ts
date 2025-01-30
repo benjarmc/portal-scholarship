@@ -30,6 +30,13 @@ export class SchoolService {
 
     }
 
+    public getAll() {
+        const headers = new HttpHeaders({ 'Content-Type': 'application/json', 'Accept': 'application/json', 'Access-Control-Allow-Origin': '*' });
+
+        return this.http.get<any>(`${environment.url}/api/school`, { headers })
+
+    }
+
 
 
 }
