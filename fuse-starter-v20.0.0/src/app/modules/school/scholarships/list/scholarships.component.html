@@ -16,19 +16,16 @@
         </div>
         <div class="flex flex-auto overflow-hidden mt-7 ">
             <div class="flex flex-auto flex-col overflow-hidden sm:mb-18 sm:overflow-y-auto">
-                <!-- Filters -->
-                <div class="flex w-full max-w-xs flex-col items-center justify-between sm:max-w-none sm:flex-row mt-4">
-                    <div class=" w-full sm:w-36 text-2xl font-semibold">
-                        Scholarships
+                <div class="text-xl font-semibold tracking-tight ml-3 pr-10 items-center justify-end w-full pr-6 mt-5 mb-2">
+                    Scholarships
+                    <div class="flex w-full justify-end -mt-8">
+                        <button (click)="goToAdd()" mat-button class="bg-custom text-white w-40">
+                            Add scholarship
+                        </button>
                     </div>
-
-                    <button class="sm:ml-auto sm:mt-0 bg-custom text-white" mat-flat-button [color]="'primary'"
-                        (click)="goToAdd()">
-                        Add scholarship
-                    </button>
                 </div>
-                <div class="grid grid-cols-1  gap-8 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
-                    @for(sc of scholarships(); track sc.ROWID){
+                <div class="grid grid-cols-1  gap-8 sm:mt-8 sm:grid-cols-2 lg:grid-cols-4 h-[45vh] overflow-y-auto">
+                    @for(sc of pagedItems(); track sc.ROWID){
                         <div class="bg-card flex h-90 w-78 flex-col overflow-hidden rounded-2xl shadow">
                             <div class="flex flex-col p-6">
                                 <div class="mt-4 text-lg font-medium">
@@ -68,7 +65,15 @@
                         </div>
                     }
                     
+                    
                 </div>
+                <mat-paginator 
+                    [length]="scholarships.length"
+                    [pageSize]="pageSize"
+                    [pageSizeOptions]="[8]"
+                    (page)="onPageChange($event)"
+                    class="mt-4">
+                </mat-paginator>
             </div>
         </div>
     </div>

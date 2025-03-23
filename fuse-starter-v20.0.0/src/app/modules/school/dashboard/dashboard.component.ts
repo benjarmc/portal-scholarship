@@ -41,7 +41,7 @@ export class DashboardSchoolComponent implements OnInit, OnDestroy {
 
     scholarship: WritableSignal<any | undefined> = signal(undefined)
     public scholarships: Signal<any> = computed(() => this.scholarship())
-    public studentsCount : WritableSignal<any | undefined> = signal(undefined)
+    public studentsCount: WritableSignal<any | undefined> = signal(undefined)
 
     /**
      * Constructor
@@ -60,7 +60,7 @@ export class DashboardSchoolComponent implements OnInit, OnDestroy {
         // Get the data
         // Attach SVG fill fixer to all ApexCharts
         await this.getScholarships()
-        
+
         await this.getCount()
     }
 
@@ -91,17 +91,14 @@ export class DashboardSchoolComponent implements OnInit, OnDestroy {
     }
 
     async getCount() {
-
         await this.studentService.getCount().subscribe({
             next: (res: any) => {
-                this.studentsCount.set(res.students.length.toLocaleString('en'))
-
+                this.studentsCount.set(res.count.toLocaleString('en'))
             },
             error: (err: any) => {
 
             }
         })
-
     }
 
 

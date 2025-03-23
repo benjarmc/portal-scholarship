@@ -17,7 +17,7 @@ export const studentNavigation: FuseNavigationItem[] = [
             },
             {
                 id: 'search',
-                title: 'Schoolarship search',
+                title: 'Scholarship search',
                 type: 'basic',
                 icon: 'heroicons_outline:magnifying-glass-circle',
                 link: 'student/search'
@@ -35,7 +35,7 @@ export const studentNavigation: FuseNavigationItem[] = [
         icon: 'heroicons_outline:chat-bubble-bottom-center-text',
         link: '/common/help'
     },
-    
+
 ];
 
 export const schoolNavigation: FuseNavigationItem[] = [
@@ -86,7 +86,7 @@ export const schoolNavigation: FuseNavigationItem[] = [
         icon: 'heroicons_outline:chat-bubble-bottom-center-text',
         link: '/common/help'
     },
-    
+
 ];
 
 export const defaultNavigation: FuseNavigationItem[] = [

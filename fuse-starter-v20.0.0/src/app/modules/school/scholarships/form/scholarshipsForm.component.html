@@ -3,9 +3,22 @@
         <!-- Title and action buttons -->
         <div class="flex w-full items-center justify-between">
             <div>
+                @if (!watch) {
+                @if (!updating) {
                 <div class="text-3xl font-semibold leading-8 tracking-tight">
                     Add scholarship
                 </div>
+                }@else{
+                <div class="text-3xl font-semibold leading-8 tracking-tight">
+                    Update scholarship
+                </div>
+                }
+
+                }@else{
+                <div class="text-3xl font-semibold leading-8 tracking-tight">
+                    Detail scholarship
+                </div>
+                }
                 <div class="text-secondary font-medium tracking-tight">
                     Another great day in helping students
                 </div>
@@ -18,103 +31,138 @@
             <div class="flex flex-auto flex-col overflow-hidden sm:mb-18 ">
                 <form class="mt-8" [formGroup]="scholarshipForm" #scholarshipFormNgForm="ngForm">
                     <div class="grid grid-cols-2 gap-10 sm:mb-9 sm:grid-cols-2 lg:grid-cols-2 ml-10 mr-10">
-                        <div class="flex h-17 flex-col overflow-hidden">
+                        <div class="flex h-17 flex-col overflow-hidden col-span-2 lg:col-span-1">
                             <mat-form-field class="w-full">
                                 <mat-label>University</mat-label>
-                                <input id="university" matInput [formControlName]="'university'"/>
+                                <input id="university" matInput [formControlName]="'university'" [disabled]="watch"
+                                    [ngStyle]="{'color': watch ? '#00000' : 'inherit', 'opacity': watch ? '1' : 'inherit', }" />
                             </mat-form-field>
                         </div>
-                        <div class="flex h-17 flex-col overflow-hidden">
+                        <div class="flex h-17 flex-col overflow-hidden col-span-2 lg:col-span-1">
                             <mat-form-field class="w-full">
                                 <mat-label>Scholarship name</mat-label>
-                                <input id="name" matInput [formControlName]="'name'"/>
+                                <input id="name" matInput [formControlName]="'name'"
+                                    [ngStyle]="{'color': watch ? '#00000' : 'inherit', 'opacity': watch ? '1' : 'inherit'}" />
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 flex-col overflow-hidden col-span-2">
                             <mat-form-field class="w-full">
                                 <mat-label>Description</mat-label>
-                                <textarea id="description" matInput [formControlName]="'description'"></textarea>
+                                <textarea id="description" matInput [formControlName]="'description'"
+                                    [ngStyle]="{'color': watch ? '#00000' : 'inherit', 'opacity': watch ? '1' : 'inherit'}"></textarea>
                             </mat-form-field>
                         </div>
                     </div>
                     <div class="grid grid-cols-3 gap-10 sm:mb-9 sm:grid-cols-3 lg:grid-cols-3 ml-10 mr-10">
-                        <div class="flex h-17 flex-col overflow-hidden">
+                        <div class="flex h-17 flex-col overflow-hidden col-span-3 lg:col-span-1">
                             <mat-form-field class="w-full">
                                 <mat-label>Value</mat-label>
-                                <input type="number" id="value" matInput [formControlName]="'value'"/>
+                                <input type="number" id="value" matInput [formControlName]="'value'"
+                                    [ngStyle]="{'color': watch ? '#000' : 'inherit', 'opacity': watch ? '1' : 'inherit'}" />
                             </mat-form-field>
                         </div>
-                        <div class="flex h-17 flex-col overflow-hidden">
+                        <div class="flex h-17 flex-col overflow-hidden col-span-3 lg:col-span-1">
                             <mat-form-field class="w-full">
                                 <mat-label>Quantity</mat-label>
                                 <input type="number" id="quantity" matInput [formControlName]="'quantity'"
-                                       restrictNumbers/>
+                                    restrictNumbers
+                                    [ngStyle]="{'color': watch ? '#000' : 'inherit', 'opacity': watch ? '1' : 'inherit'}" />
                             </mat-form-field>
                         </div>
-                        <div class="flex h-17 flex-col overflow-hidden">
+                        <div class="flex h-17 flex-col overflow-hidden col-span-3 lg:col-span-1">
                             <mat-form-field class="w-full">
                                 <mat-label>Due Date</mat-label>
-                                <input type="date" id="dueDate" matInput [formControlName]="'dueDate'"/>
+                                <input matInput [matDatepicker]="picker" placeholder="MM/DD/YYYY"
+                                    [formControlName]="'dueDate'"
+                                    [ngStyle]="{'color': watch ? '#000' : 'inherit', 'opacity': watch ? '1' : 'inherit'}" />
+                                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                <mat-datepicker #picker></mat-datepicker>
                             </mat-form-field>
                         </div>
-                        <div class="flex h-17 flex-col overflow-hidden">
+                        <div class="flex h-17 flex-col overflow-hidden col-span-3 lg:col-span-1">
                             <mat-form-field class="w-full">
                                 <mat-label>Country</mat-label>
-                                <mat-select [formControlName]="'country'" (selectionChange)="onSelectCountry()">
+                                <mat-select [formControlName]="'country'" (selectionChange)="onSelectCountry()"
+                                    [ngStyle]="{'color': watch ? '#000' : 'inherit', 'opacity': watch ? '0.7' : 'inherit'}">
+                                    <mat-option value="">Select a country</mat-option>
                                     <mat-option *ngFor="let country of countries" [value]="country.code">
                                         {{ country.name }}
                                     </mat-option>
                                 </mat-select>
                             </mat-form-field>
                         </div>
-                        <div class="flex h-17 flex-col overflow-hidden">
-                            <mat-form-field class="w-full">
+                        <div class="flex h-17 flex-col overflow-hidden col-span-3 lg:col-span-1">
+                            <mat-form-field class="w-full" (mouseover)="reloadStates()">
                                 <mat-label>State</mat-label>
-                                <select matNativeControl id="state" [formControlName]="'state'"
-                                        (change)="onSelectState()">
-                                    <option value=""></option>
-                                    <option *ngFor="let state of states" [value]="state.name">{{ state.name }}</option>
-                                </select>
+                                <mat-select id="state" [formControlName]="'state'" (selectionChange)="onSelectState()"
+                                    [ngStyle]="{'color': watch ? '#000' : 'inherit', 'opacity': watch ? '0.7' : 'inherit'}">
+                                    <mat-option value="">Select a state</mat-option>
+                                    <mat-option *ngFor="let state of states" [value]="state.name">{{ state.name
+                                        }}</mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
-                        <div class="flex h-17 flex-col overflow-hidden">
-                            <mat-form-field class="w-full">
+                        <div class="flex h-17 flex-col overflow-hidden col-span-3 lg:col-span-1">
+                            <mat-form-field class="w-full" (mouseover)="reloadCities()">
                                 <mat-label>City</mat-label>
-                                <select matNativeControl id="city" [formControlName]="'city'">
-                                    <option value=""></option>
-                                    <option *ngFor="let city of cities" [value]="city.name">{{ city.name }}</option>
-                                </select>
+                                <mat-select matNativeControl id="city" [formControlName]="'city'"
+                                    [ngStyle]="{'color': watch ? '#000' : 'inherit', 'opacity': watch ? '0.7' : 'inherit'}">
+                                    <mat-option value="">Select a city</mat-option>
+                                    <mat-option *ngFor="let city of cities" [value]="city.name">{{ city.name
+                                        }}</mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                     </div>
-                    <div class="sm:col-span-4 pr-10 flex items-center justify-end">
+                    <div class="grid grid-cols-3 gap-10 pr-10 w-full pb-10 pt-5">
                         @if (!watch) {
-                            @if (!updating) {
-                                <button
-                                    mat-button
-                                    class="bg-custom text-white w-60"
-                                    (click)="save()"
-                                >
-                                    Save
-                                </button>
-                            } @else {
-                                <button
-                                    mat-button
-                                    class="bg-custom text-white w-60"
-                                    (click)="update()"
-                                >
-                                    Update
-                                </button>
-                            }
+                        @if (!updating) {
+                        <div class="flex col-span-3 lg:col-span-2 md:col-span-2 sm:col-span-2 justify-end pl-5 ml-5">
+                            <button mat-button class="bg-custom text-white lg:ml-4 lg:w-60 md:w-60 sm:w-60 w-[92%]"
+                                (click)="save()">
+                                Save
+                            </button>
+                        </div>
+                        } @else {
+                        <div class="flex col-span-3 lg:col-span-2 md:col-span-2 sm:col-span-2 justify-end">
+                            <button mat-button class="bg-custom text-white lg:pl-12 lg:w-60 md:w-60 sm:w-60 w-[92%]"
+                                (click)="update()">
+                                Update
+                            </button>
+                        </div>
+                        }
+                        <div class="flex col-span-3 lg:col-span-1 md:col-span-1 sm:col-span-1 justify-end">
+                            <button class="bg-gray-200 text-black lg:w-60 md:w-60 sm:w-60 w-[92%] border-red "
+                                mat-flat-button (click)="goToList()">
+                                Cancel
+                            </button>
+                        </div>
+                        }@else{
+                        @if(!applied && !loading){
+                        <div class="flex col-span-3 lg:col-span-2 md:col-span-2 sm:col-span-2 justify-end">
+                            <button mat-button class="bg-custom text-white lg:w-60 md:w-60 sm:w-60 w-[92%]"
+                                (click)="apply()">
+                                Apply
+                            </button>
+                        </div>
+                        }
+                        @if(applied && !loading){
+                        <div
+                            class="flex col-span-3 lg:col-span-2 md:col-span-2 sm:col-span-2 lg:justify-end md:justify-end sm:justify-end justify-center pl-5">
+                            <span class="font-bold"> Scholarship applied! </span> <span class="ml-2">Status:
+                                {{status()}}</span>
+                        </div>
+                        }
+                        <div class="flex col-span-3 lg:col-span-1 md:col-span-1 sm:col-span-1 justify-end">
+                            <button class="ml-6 bg-gray-200 text-black lg:w-60 md:w-60 sm:w-60 w-[92%]" mat-flat-button
+                                (click)="goToSearch()">
+                                Return
+                            </button>
+                        </div>
+
                         }
 
-                        <button
-                            class="ml-6 bg-gray-200 text-black w-60 border-red"
-                            mat-flat-button
-                            (click)="goToList()"
-                        >
-                            Cancel
-                        </button>
+
                     </div>
                 </form>
             </div>

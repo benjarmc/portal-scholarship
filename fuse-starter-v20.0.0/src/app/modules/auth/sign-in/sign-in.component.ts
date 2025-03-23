@@ -135,6 +135,7 @@ export class AuthSignInComponent implements OnInit {
      * Store user data in localStorage
      */
     private storeUserData(res: any): void {
+        console.log(res)
         const userData = {
             accessToken: res.token,
             type: res.type,
@@ -144,6 +145,10 @@ export class AuthSignInComponent implements OnInit {
             userId: res.userId,
             detailId: res.detailId,
         };
+
+        if(res.type == "school"){
+            userData["schoolName"] = res.schoolName
+        }
 
         Object.entries(userData).forEach(([key, value]) => {
             localStorage.setItem(key, value);

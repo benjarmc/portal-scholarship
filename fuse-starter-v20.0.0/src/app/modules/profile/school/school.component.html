@@ -13,6 +13,20 @@
         <div class="flex flex-auto overflow-hidden mt-7 rounded-lg">
             <div class="flex flex-auto flex-col overflow-hidden sm:mb-18 ">
                 <form class="mt-8 grid w-full gap-6 sm:grid-cols-4" [formGroup]="profileForm" >
+                    <div class="profile-container">
+                        <img id="pic" [src]="url()"  class="profile-pic">
+                        <button class="edit-button" onclick="document.getElementById('file-input').click()">
+                            <img src="public/camara.png" alt="">
+
+                        </button>
+                        <span *ngIf="isLoading" class="loading-text">Loading...</span>
+
+
+
+                        <input type="file" id="file-input" accept="image/*" (change)="onFileChange($event)" style="display:none;" [formControlName]="'image'" >
+                    </div>
+                
+                    <br>
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                             <mat-label>First Name</mat-label>
@@ -39,7 +53,7 @@
                     </div>
                     <div class="sm:col-span-2">
                         <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
-                            <mat-label>University</mat-label>
+                            <mat-label>School / Organization</mat-label>
                             <input [formControlName]="'university'" matInput />
                         </mat-form-field>
                     </div>
@@ -52,25 +66,7 @@
                             </select>
                         </mat-form-field>
                     </div>
-                    <div class="sm:col-span-2">
-                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
-                            <mat-label>Card Number</mat-label>
-                            <input maxlength="16" [formControlName]="'cardNumber'" matInput type="text"
-                                restrictNumbers />
-                        </mat-form-field>
-                    </div>
-                    <div class="sm:col-span-2">
-                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
-                            <mat-label>CVV</mat-label>
-                            <input maxlength="3" [formControlName]="'cvv'" matInput restrictNumbers />
-                        </mat-form-field>
-                    </div>
-                    <div class="sm:col-span-2">
-                        <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
-                            <mat-label>Expire Date</mat-label>
-                            <input [formControlName]="'expirationDate'" matInput type="date" />
-                        </mat-form-field>
-                    </div>
+                    
                     <div class="sm:col-span-4 flex items-center justify-end">
                         <button (click)="update()" mat-button class="bg-custom text-white w-60">
                             Update

@@ -7,7 +7,7 @@ import {
     ViewChild,
     ViewEncapsulation,
 } from '@angular/core';
-import { NgForm, UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule,} from '@angular/forms';
+import { NgForm, UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule, } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
@@ -21,6 +21,8 @@ import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { fuseAnimations } from '@fuse/animations';
 import { FuseAlertComponent } from '@fuse/components/alert';
+import { MailService } from 'app/services/mail.service';
+import Swal from 'sweetalert2';
 
 @Component({
     selector: 'help',
@@ -55,7 +57,15 @@ export class HelpComponent implements OnInit, OnDestroy {
     constructor(
         private _router: Router,
         private _formBuilder: UntypedFormBuilder,
-    ) {}
+        private mailService: MailService
+    ) { 
+        this.supportForm = this._formBuilder.group({
+            name: ['', Validators.required],
+            email: ['', [Validators.required, Validators.email]],
+            subject: ['', Validators.required],
+            message: ['', Validators.required],
+        });
+    }
 
     /**
      * On init
@@ -63,12 +73,7 @@ export class HelpComponent implements OnInit, OnDestroy {
     ngOnInit(): void {
         // Get the data
         // Attach SVG fill fixer to all ApexCharts
-        this.supportForm = this._formBuilder.group({
-            name: ['', Validators.required],
-            email: ['', [Validators.required, Validators.email]],
-            subject: ['', Validators.required],
-            message: ['', Validators.required],
-        });
+        
     }
 
     /**
@@ -83,31 +88,34 @@ export class HelpComponent implements OnInit, OnDestroy {
      */
     clearForm(): void {
         // Reset the form
-        this.supportNgForm.resetForm();
+        this.supportForm.reset();
+        this.supportForm.markAsUntouched()
     }
 
     /**
      * Send the form
      */
     sendForm(): void {
-        // Send your form here using an http request
-        console.log('Your message has been sent!');
-
-        // Show a success message (it can also be an error message)
-        // and remove it after 5 seconds
-        this.alert = {
-            type: 'success',
-            message:
-                'Your request has been delivered! A member of our support staff will respond as soon as possible.',
-        };
-
-        setTimeout(() => {
-            this.alert = null;
-        }, 7000);
-
-        // Clear the form
-        this.clearForm();
+        if (this.supportForm.valid) {
+            this.mailService.sendSupport(this.supportForm.value).subscribe((response: any) => {
+                if (!response.hasOwnProperty('error')) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Email sent successfully',
+                        confirmButtonColor: '#2962ff',
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error saving record',
+                        text: response.error,
+                        confirmButtonColor: '#2962ff',
+                    });
+                }
+                this.clearForm()
+            })
+        }
     }
 
-    
+
 }

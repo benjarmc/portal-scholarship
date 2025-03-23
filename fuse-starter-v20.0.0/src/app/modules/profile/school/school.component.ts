@@ -23,14 +23,17 @@ import { MatInputModule } from '@angular/material/input';
 import { fuseAnimations } from '@fuse/animations';
 import { FuseAlertComponent } from '@fuse/components/alert';
 import { NumberRestricDirective } from '../../../../@fuse/directives/restrictNumber.directive';
-import { UserService } from 'app/services/user.service';
+import { UsersService } from 'app/services/user.service';
 import Swal from 'sweetalert2';
 import { SchoolService } from 'app/services/school.service';
 import { CountryService } from 'app/services/country.service';
-
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { SyncService } from 'app/services/sync.service';
 @Component({
     selector: 'profile-school',
     templateUrl: 'school.component.html',
+    styleUrl: 'school.component.css',
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
@@ -48,7 +51,9 @@ import { CountryService } from 'app/services/country.service';
         ReactiveFormsModule,
         RouterLink,
         NumberRestricDirective,
-        CommonModule
+        CommonModule,
+        MatNativeDateModule,
+        MatDatepickerModule
     ],
 
 })
@@ -57,18 +62,21 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
 
     alert: any;
     profileForm: UntypedFormGroup;
+
     countries: any
     public countrySelected: WritableSignal<any | undefined> = signal(undefined)
-
+    url: WritableSignal<any | undefined> = signal(undefined)
+    isLoading = true
     /**
      * Constructor
      */
     constructor(
         private readonly _router: Router,
         private readonly _formBuilder: UntypedFormBuilder,
-        private readonly userService: UserService,
+        private readonly userService: UsersService,
         private readonly schoolService: SchoolService,
-        private readonly countryService: CountryService
+        private readonly countryService: CountryService,
+        private readonly syncService: SyncService
     ) {
         this.profileForm = this._formBuilder.group({
             firstname: ['', Validators.required],
@@ -77,11 +85,10 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
             phone: ['', []],
             university: ['', []],
             country: ['', []],
-            cardNumber: ['', []],
-            cvv: ['', []],
-            expirationDate: ['', []],
-
+            image: null
         });
+
+
     }
 
     /**
@@ -94,7 +101,7 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
         // Attach SVG fill fixer to all ApexCharts
         setTimeout(() => {
             this.setUser()
-            
+            this.searchImage()
         }, 600);
     }
 
@@ -114,9 +121,6 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
             this.profileForm.controls['phone'].setValue(res.phone);
             this.profileForm.controls['university'].setValue(res.university);
             this.profileForm.controls['country'].setValue(res.country);
-            this.profileForm.controls['cardNumber'].setValue(res.cardNumber);
-            this.profileForm.controls['cvv'].setValue(res.cvv);
-            this.profileForm.controls['expirationDate'].setValue(res.expirationDate ?? null);
             this.countrySelected.set(res.country)
 
         }, error => {
@@ -142,13 +146,6 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
                 const userSchool = {
                     "university": this.profileForm.controls['university'].value ?? "",
                     "country": this.profileForm.controls['country'].value ?? "",
-                    "cardNumber": this.profileForm.controls['cardNumber'].value ?? "",
-                    "cvv": this.profileForm.controls['cvv'].value ?? "",
-                }
-
-                console.log(this.profileForm.controls['expirationDate'].value)
-                if (this.profileForm.controls['expirationDate'].value != null || this.profileForm.controls['expirationDate'].value != undefined) {
-                    userSchool["expirationDate"] = this.profileForm.controls['expirationDate'].value
                 }
 
                 this.schoolService.update(userSchool, localStorage.detailId).subscribe(() => {
@@ -186,5 +183,70 @@ export class ProfileSchoolComponent implements OnInit, OnDestroy {
         })
     }
 
+    onFileChange(event: any) {
+        const input = event.target as HTMLInputElement;
+        let img
+        if (input.files && input.files.length > 0) {
+            img = input.files[0];
+
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            if (!allowedTypes.includes(img.type)) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Incorrect file format',
+                    text: "The file must be an image.",
+                    confirmButtonColor: '#2962ff',
+                });
+                return
+            }
+
+            if (img.size > 499 * 1024) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'File size exceeded',
+                    text: "File size must be less than 499 kb",
+                    confirmButtonColor: '#2962ff',
+                });
+                return;
+            }
+
+            const data = new FormData()
+            data.append('file', img)
+            this.saveProfileImage(data, localStorage.userId)
+            this.profileForm.controls['image'].setValue(null);
+
+        }
+
+    }
+
+    saveProfileImage(file: FormData, userId) {
+        this.userService.saveProfileImage(file, userId).subscribe((res) => {
+            this.searchImage()
+            setTimeout(() => {
+                this.syncService.syncImage.next(true)
+
+            }, 200);
+
+        })
+    }
+
+    searchImage() {
+        this.userService.searchImage(localStorage.userId).subscribe((res) => {
+            if (res instanceof ArrayBuffer) {
+                if(res.byteLength > 43){
+                    var blobFile = new Blob([res])
+                    const url = URL.createObjectURL(blobFile);
+                    this.url.set(url)
+                }else{
+                    this.url.set("public/user.png")
+
+                }
+                
+            } else {
+                this.url.set("public/user.png")
+            }
+            this.isLoading = false
+        })
+    }
 
 }

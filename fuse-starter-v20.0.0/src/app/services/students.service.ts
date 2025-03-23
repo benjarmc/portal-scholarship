@@ -30,6 +30,13 @@ export class StudentService {
 
     }
 
+    public searchStudentsCount(data: any){
+        const headers = new HttpHeaders({ 'Content-Type': 'application/json', 'Accept': 'application/json', 'Access-Control-Allow-Origin': '*' });
+
+        return this.http.post<any>(`${environment.url}/api/student/search`, data, { headers })
+
+    }
+
 
 
 }

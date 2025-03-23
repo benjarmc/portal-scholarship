@@ -17,17 +17,18 @@ import { Router } from '@angular/router';
 import { ScholarshipService } from 'app/services/scholarship.service';
 import { ApexOptions, NgApexchartsModule } from 'ng-apexcharts';
 import { Subject, takeUntil } from 'rxjs';
-import {MatTableModule} from '@angular/material/table';
+import { MatTableModule } from '@angular/material/table';
+import { ScholarshipApplicationService } from 'app/services/scholarshipApplication.service';
 
 const ELEMENT_DATA: any[] = [
-    {scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied'},
-    {scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied'},
-    {scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied'},
-    {scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied'},
-    {scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied'},
-    {scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied'},
+    { scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied' },
+    { scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied' },
+    { scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied' },
+    { scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied' },
+    { scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied' },
+    { scholarshipName: '03/11/2024', value: '03/11/2024', dueDate: '03/11/2024', status: 'Applied' },
 
-  ];
+];
 @Component({
     selector: 'dashboard-student',
     templateUrl: 'dashboard.component.html',
@@ -47,16 +48,17 @@ const ELEMENT_DATA: any[] = [
 })
 export class DashboardStudentComponent implements OnInit, OnDestroy {
 
-    public scholarshipsCount : WritableSignal<any | undefined> = signal(undefined)
+    public scholarshipsCount: WritableSignal<any | undefined> = signal(undefined)
     displayedColumns: string[] = ['scholarshipName', 'value', 'dueDate', 'status'];
     dataSource = ELEMENT_DATA;
-
+    scholarshipsApplications: WritableSignal<any | undefined> = signal(undefined)
     /**
      * Constructor
      */
     constructor(
         private _router: Router,
-        private scholarshipService: ScholarshipService
+        private scholarshipService: ScholarshipService,
+        private scholarshipApplicationService: ScholarshipApplicationService
     ) { }
 
     /**
@@ -66,6 +68,7 @@ export class DashboardStudentComponent implements OnInit, OnDestroy {
         // Get the data
         // Attach SVG fill fixer to all ApexCharts
         this.getCount()
+        this.getApplications()
     }
 
     /**
@@ -89,9 +92,32 @@ export class DashboardStudentComponent implements OnInit, OnDestroy {
 
     }
 
-    goToSearch(){
+    goToSearch() {
         this._router.navigate(['/student/search']);
     }
+
+    async getApplications() {
+        const studentId = localStorage.detailId
+        await this.scholarshipApplicationService.getByStudentId(studentId).subscribe({
+            next: (res: any) => {
+
+                this.scholarshipsApplications.set(res.map((scApplication) => {
+                    return {
+                        scholarshipName: scApplication.scholarships.name,
+                        value: new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(scApplication.scholarships.value),
+                        dueDate: scApplication.scholarships.dueDate,
+                        status: scApplication.scholarshipsApplications.status,
+                    }
+                }))
+
+            },
+            error: (err: any) => {
+
+            }
+        })
+
+    }
+
 
 
 }

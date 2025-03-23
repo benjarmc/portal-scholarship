@@ -18,11 +18,12 @@
         </div>
         <!-- User -->
         <div class="flex w-full flex-col items-center p-4">
-            <div class="relative h-24 w-24">
-                @if (user.avatar) {
-                <img class="h-full w-full rounded-full" [src]="user.avatar" alt="User avatar" />
+            <div class="relative h-26 w-26">
+                
+                @if (!isLoading) {
+                    <img class="h-full w-full rounded-full object-cover"  [src]="url()" alt="" />
                 }
-                @if (!user.avatar) {
+                @else {
                 <mat-icon class="icon-size-24" [svgIcon]="'heroicons_solid:user-circle'"></mat-icon>
                 }
             </div>

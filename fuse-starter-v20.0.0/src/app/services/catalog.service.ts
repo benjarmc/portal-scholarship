@@ -32,6 +32,14 @@ export class CatalogService {
 
     }
 
+    public getFundingSources() {
+        return this.http.get(`public/catalogs/fundingSource.json`)
+            .pipe(map(response => {
+                return response;
+            }));
+
+    }
+
     public getStudyArea() {
         return this.http.get(`public/catalogs/study_area.json`)
             .pipe(map(response => {

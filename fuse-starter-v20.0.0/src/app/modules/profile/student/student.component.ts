@@ -26,13 +26,18 @@ import { FuseAlertComponent } from '@fuse/components/alert';
 import { CountryService } from 'app/services/country.service';
 import { CatalogService } from 'app/services/catalog.service';
 import { SchoolService } from 'app/services/school.service';
-import { UserService } from 'app/services/user.service';
+import { UsersService } from 'app/services/user.service';
 import Swal from 'sweetalert2';
 import { StudentService } from 'app/services/students.service';
+import { MatSelectModule } from '@angular/material/select';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { SyncService } from 'app/services/sync.service';
 
 @Component({
     selector: 'profile-student',
     templateUrl: 'student.component.html',
+    styleUrl: 'student.component.css',
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
@@ -49,7 +54,10 @@ import { StudentService } from 'app/services/students.service';
         FormsModule,
         ReactiveFormsModule,
         RouterLink,
-        CommonModule
+        CommonModule,
+        MatSelectModule,
+        MatNativeDateModule,
+        MatDatepickerModule
     ],
 })
 export class ProfileStudentComponent implements OnInit, OnDestroy {
@@ -63,9 +71,12 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
     ages: any
     studyLevels: any
     studyAreas: any
+    fundingSources: any
     schools: any
     state: any
-
+    url: WritableSignal<any | undefined> = signal(undefined)
+    name: WritableSignal<any | undefined> = signal(undefined)
+    isLoading: WritableSignal<any | undefined> = signal(true)
 
     /**
      * Constructor
@@ -76,18 +87,21 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
         private readonly countryService: CountryService,
         private catalogService: CatalogService,
         private schoolService: SchoolService,
-        private userService: UserService,
-        private studentService: StudentService
+        private userService: UsersService,
+        private studentService: StudentService,
+        private readonly syncService: SyncService
+
     ) {
         this.studentForm = this._formBuilder.group({
             firstname: ['', Validators.required],
             lastname: ['', [Validators.required]],
-            nickname: ['', ],
+            nickname: ['',],
             email: ['', [Validators.email]],
-            birthdate: ['', ],
-            country: ['', ],
-            gender: ['', ],
-            fundingSource: ['', ],
+            phone: ['', []],
+            birthdate: [null,],
+            country: ['',],
+            gender: ['',],
+            fundingSource: ['',],
             latestCompleted: ['',],
             studyArea: ['',],
             grades: ['',],
@@ -101,9 +115,11 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
             firstSchool: ['',],
             secondSchool: ['',],
             thirdSchool: ['',],
-            
+            image: null,
+            age: [null]
+
         });
-     }
+    }
 
     /**
      * On init
@@ -111,18 +127,21 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
     ngOnInit(): void {
         // Get the data
         // Attach SVG fill fixer to all ApexCharts
-        
+
 
         this.populateCountries()
         this.populateAges()
         this.populateGenders()
         this.populateStudyareas()
         this.populateStudylevels()
+        this.populateFundingSources()
         this.populateSchools()
 
         setTimeout(() => {
             this.setUser()
-        }, 600);
+            this.searchImage()
+
+        }, 700);
     }
 
     /**
@@ -144,8 +163,10 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
         await this.userService.getById(localStorage.userId).subscribe(async (res) => {
             this.studentForm.controls['firstname'].setValue(res.firstname);
             this.studentForm.controls['lastname'].setValue(res.lastname);
+            this.name.set(res.firstname + ' ' + res.lastname)
             this.studentForm.controls['nickname'].setValue(res.nickname);
             this.studentForm.controls['email'].setValue(res.email);
+            this.studentForm.controls['phone'].setValue(res.phone);
             this.studentForm.controls['birthdate'].setValue(res.birthdate ?? null);
             this.studentForm.controls['country'].setValue(res.country);
             this.studentForm.controls['gender'].setValue(res.gender);
@@ -162,7 +183,7 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
             this.studentForm.controls['firstSchool'].setValue(res.firstSchool);
             this.studentForm.controls['secondSchool'].setValue(res.secondSchool);
             this.studentForm.controls['thirdSchool'].setValue(res.thirdSchool);
-
+            this.getAge()
             await this.onSelectCountry()
             setTimeout(() => {
                 this.stateSelected.set(res.studyState)
@@ -177,12 +198,13 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
         })
     }
 
-    update(){
+    update() {
         if (this.studentForm.valid) {
             const user = {
                 "firstname": this.studentForm.controls['firstname'].value,
                 "lastname": this.studentForm.controls['lastname'].value,
                 "email": this.studentForm.controls['email'].value,
+                "phone": this.studentForm.controls['phone'].value,
             }
 
             this.userService.update(user, localStorage.userId).subscribe(() => {
@@ -194,6 +216,7 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
 
                 if (this.studentForm.controls['birthdate'].value != null && this.studentForm.controls['birthdate'].value != undefined) {
                     userStudent["birthdate"] = this.studentForm.controls['birthdate'].value
+                    userStudent["age"] = this.studentForm.controls['age'].value
                 }
 
                 if (this.studentForm.controls['country'].value != '') {
@@ -231,7 +254,7 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
                 if (this.studentForm.controls['studyLevel'].value != '') {
                     userStudent["studyLevel"] = this.studentForm.controls['studyLevel'].value
                 }
-            
+
                 if (this.studentForm.controls['planStudyArea'].value != '') {
                     userStudent["planStudyArea"] = this.studentForm.controls['planStudyArea'].value
                 }
@@ -298,9 +321,9 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
     onSelectCountry() {
         const countryCode = this.studentForm.controls['country'].value
 
-        this.countryService.getStates(countryCode).subscribe((res:any) => {
+        this.countryService.getStates(countryCode).subscribe((res: any) => {
             this.states = res.map((res) => {
-                return {name: res.region}
+                return { name: res.region }
             })
         })
 
@@ -331,9 +354,99 @@ export class ProfileStudentComponent implements OnInit, OnDestroy {
         })
     }
 
+    populateFundingSources() {
+        this.catalogService.getFundingSources().subscribe((res) => {
+            this.fundingSources = res
+        })
+    }
+
     populateSchools() {
         this.schoolService.getAll().subscribe((res) => {
             this.schools = res
         })
+    }
+
+    onFileChange(event: any) {
+        const input = event.target as HTMLInputElement;
+        let img
+        if (input.files && input.files.length > 0) {
+            img = input.files[0];
+
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            if (!allowedTypes.includes(img.type)) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Incorrect file format',
+                    text: "The file must be an image.",
+                    confirmButtonColor: '#2962ff',
+                });
+                return
+            }
+
+            if (img.size > 499 * 1024) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'File size exceeded',
+                    text: "File size must be less than 499 kb",
+                    confirmButtonColor: '#2962ff',
+                });
+                return;
+            }
+
+            const data = new FormData()
+            data.append('file', img)
+            this.saveProfileImage(data, localStorage.userId)
+            this.studentForm.controls['image'].setValue(null);
+
+        }
+
+    }
+
+    saveProfileImage(file: FormData, userId) {
+        this.userService.saveProfileImage(file, userId).subscribe((res) => {
+            this.searchImage()
+            this.syncService.syncImage.next(true)
+
+        })
+    }
+
+    searchImage() {
+        this.userService.searchImage(localStorage.userId).subscribe((res) => {
+            if (res instanceof ArrayBuffer) {
+                if (res.byteLength > 43) {
+                    var blobFile = new Blob([res])
+                    const url = URL.createObjectURL(blobFile);
+                    this.url.set(url)
+                } else {
+                    this.url.set("public/user.png")
+
+                }
+            } else {
+                this.url.set("public/user.png")
+            }
+            this.isLoading.set(false)
+        })
+    }
+
+    async getAge() {
+        const fechaNacimiento = this.studentForm.controls['birthdate'].value
+        // Convertir la fecha de nacimiento a un objeto Date
+        const fechaNac = new Date(fechaNacimiento);
+        const hoy = new Date(); // Obtener la fecha actual
+
+        // Calcular la diferencia en años
+        let edad = hoy.getFullYear() - fechaNac.getFullYear();
+
+        // Ajustar si aún no ha pasado el cumpleaños este año
+        const mesActual = hoy.getMonth();
+        const mesNacimiento = fechaNac.getMonth();
+        if (
+            mesNacimiento > mesActual || // Si el mes de nacimiento es mayor al actual
+            (mesNacimiento === mesActual && hoy.getDate() < fechaNac.getDate()) // O si es el mismo mes pero el día actual es menor al día de nacimiento
+        ) {
+            edad--; // Restar un año
+        }
+        this.studentForm.controls['age'].setValue(edad);
+
     }
 }

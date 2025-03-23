@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
+    FormControl,
     FormsModule,
     NgForm,
     ReactiveFormsModule,
@@ -11,11 +12,17 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { fuseAnimations } from '@fuse/animations';
 import { FuseAlertComponent, FuseAlertType } from '@fuse/components/alert';
 import { AuthService } from 'app/core/auth/auth.service';
 import { finalize } from 'rxjs';
+import { AuthenticationService } from 'app/services/authentication.service'
+import Swal from 'sweetalert2';
+import { MailService } from 'app/services/mail.service';
+import { CommonModule } from '@angular/common';
+import CryptoJS from 'crypto-js';
+import { environment } from "../../../../environments/environment";
 
 @Component({
     selector: 'auth-forgot-password',
@@ -32,6 +39,7 @@ import { finalize } from 'rxjs';
         MatButtonModule,
         MatProgressSpinnerModule,
         RouterLink,
+        CommonModule
     ],
 })
 export class AuthForgotPasswordComponent implements OnInit {
@@ -41,16 +49,30 @@ export class AuthForgotPasswordComponent implements OnInit {
         type: 'success',
         message: '',
     };
-    forgotPasswordForm: UntypedFormGroup;
+
+    public message: string = '';
+    resetPasswordForm: UntypedFormGroup;
     showAlert: boolean = false;
+    code: string = ''
+    codeEnc: string = ''
+
+    disabledButton: boolean = false
+    codeValidated: boolean = false;
+    emailSend: boolean = false;
+    passwordConfirm: boolean = false;
+    codeMessage: string = ''
 
     /**
      * Constructor
      */
     constructor(
         private _authService: AuthService,
-        private _formBuilder: UntypedFormBuilder
-    ) {}
+        private _formBuilder: UntypedFormBuilder,
+        private authenticationService: AuthenticationService,
+        private mailService: MailService,
+        private _router: Router,
+        
+    ) { }
 
     // -----------------------------------------------------------------------------------------------------
     // @ Lifecycle hooks
@@ -61,8 +83,11 @@ export class AuthForgotPasswordComponent implements OnInit {
      */
     ngOnInit(): void {
         // Create the form
-        this.forgotPasswordForm = this._formBuilder.group({
-            email: ['', [Validators.required, Validators.email]],
+        this.resetPasswordForm = this._formBuilder.group({
+            email: new FormControl('', [Validators.required, Validators.email]),
+            password: new FormControl('', [Validators.required]),
+            code: new FormControl('', [Validators.required]),
+            confirmPassword: new FormControl('', [Validators.required])
         });
     }
 
@@ -70,53 +95,121 @@ export class AuthForgotPasswordComponent implements OnInit {
     // @ Public methods
     // -----------------------------------------------------------------------------------------------------
 
-    /**
-     * Send the reset link
-     */
-    sendResetLink(): void {
-        // Return if the form is invalid
-        if (this.forgotPasswordForm.invalid) {
-            return;
+
+
+
+    generateCode() {
+        var min = 100000;
+        var max = 999999;
+
+        var x = Math.floor(Math.random() * (max - min + 1) + min);
+        const encript = this.encriptar(x.toString())
+        return {
+            encripted: encript,
+            code: x.toString()
+        }
+    }
+
+    encriptar(numero) {
+        const ciphertext = btoa(numero)
+
+        return ciphertext
+    }
+
+    sendMail() {
+        const data = {
+            email: this.resetPasswordForm.controls['email'].value
+        }
+        this.disabledButton = true
+        this.authenticationService.validate(data).subscribe((res) => {
+            if (!res.hasOwnProperty('error')) {
+                const codes = this.generateCode()
+                this.code = codes.code
+                this.codeEnc = codes.encripted
+                const dataCode = {
+                    email: this.resetPasswordForm.controls['email'].value,
+                    code: this.codeEnc
+                }
+                this.mailService.sendCode(dataCode).subscribe((code: any) => {
+                    if (!code.hasOwnProperty('error')) {
+                        this.emailSend = true;
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Email sent',
+                            confirmButtonColor: '#2962ff',
+                        });
+                    } else {
+                        this.emailSend = false;
+                        this.disabledButton = false
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: code.error,
+                            confirmButtonColor: '#2962ff',
+                        });
+                    }
+                })
+
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: res.error,
+                    confirmButtonColor: '#2962ff',
+                });
+            }
+        })
+
+    }
+
+    validateCode() {
+        if (this.code == this.resetPasswordForm.controls['code'].value) {
+            this.codeValidated = true;
+            this.codeMessage = ''
+        } else {
+            this.codeValidated = false;
+            this.codeMessage = 'Código incorrecto'
+
+        }
+    }
+
+    validatePassword(){
+        const password = this.resetPasswordForm.controls['password'].value;
+        const confirmPassword = this.resetPasswordForm.controls['confirmPassword'].value;
+    
+        if(password == confirmPassword){
+          this.message = "";
+          this.passwordConfirm = true
+        }else{
+          this.passwordConfirm = false
+          this.message = "La contraseña debe coincidir"
+        }
+    
+    }
+
+    changePassword(){
+        const data = {
+            email: this.resetPasswordForm.controls['email'].value,
+            password: this.resetPasswordForm.controls['password'].value
         }
 
-        // Disable the form
-        this.forgotPasswordForm.disable();
-
-        // Hide the alert
-        this.showAlert = false;
-
-        // Forgot password
-        this._authService
-            .forgotPassword(this.forgotPasswordForm.get('email').value)
-            .pipe(
-                finalize(() => {
-                    // Re-enable the form
-                    this.forgotPasswordForm.enable();
-
-                    // Reset the form
-                    this.forgotPasswordNgForm.resetForm();
-
-                    // Show the alert
-                    this.showAlert = true;
-                })
-            )
-            .subscribe(
-                (response) => {
-                    // Set the alert
-                    this.alert = {
-                        type: 'success',
-                        message:
-                            "Password reset sent! You'll receive an email if you are registered on our system.",
-                    };
-                },
-                (response) => {
-                    // Set the alert
-                    this.alert = {
-                        type: 'error',
-                        message:
-                            'Email does not found! Are you sure you are already a member?',
-                    };
-                }
-            );
+        this.authenticationService.changePassword(data).subscribe((response)=>{
+            if(!response.hasOwnProperty('error')){
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Password changed',
+                    confirmButtonColor: '#2962ff',
+                }).finally(()=>{
+                    this._router.navigate(['/sign-in']);
+                });
+            }else{
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: response.error,
+                    confirmButtonColor: '#2962ff',
+                });
+            }
+        })
     }
 }

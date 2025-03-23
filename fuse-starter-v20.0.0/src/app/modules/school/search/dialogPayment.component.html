@@ -1,0 +1,52 @@
+<mat-dialog-content>
+    <div class="text-lg font-semibold tracking-tight items-center justify-end w-full ">
+        Purchase summary
+        <hr class="-mt-0 mb-8">
+
+        <div class="flex justify-between">
+            <div class="text-md font-medium pl-2  text-md">Products ({{data()}} x $1.00 USD)  </div>
+            <div class="text-md  font-medium pr-2">${{data()}}.00 USD</div>
+        </div>
+    </div>
+    <div class="mt-5">
+        <hr class="-mt-0 -mb-0 ml-2 w-[97%] border-2">
+
+    </div>
+    <div class="flex justify-between">
+
+        <div class="font-semibold pl-2">Total: </div>
+        <div class="font-semibold pr-2">${{data()}}.00 USD</div>
+    </div>
+    
+
+    <div class="text-lg font-semibold tracking-tight items-center justify-end w-full pt-16">
+        Payment summary
+        <hr class="-mt-0 mb-5">
+    </div>
+    <form [formGroup]="paymentForm" class="mt-3">
+        <mat-label>Card number</mat-label>
+        <div id="card" class="mb-5"></div>
+        <div class="grid grid-cols-2">
+            <div class="flex flex-col">
+                <mat-label>CVC</mat-label>
+                <div id="cvc" class="mb-5"></div>
+            </div>
+            <div class="flex flex-col">
+                <mat-label class="ml-[5%]">Expired date</mat-label>
+                <div id="exp"></div>
+            </div>
+        </div>
+    </form>
+    <div class="flex justify-center text-xs font-medium pt-1">
+        Your payment is protected by <img src="public/stripe_logo.png" class="w-[12%] ml-1" alt="Stripe logo" />
+    </div>
+    
+</mat-dialog-content>
+<mat-dialog-actions class="justify-end">
+    <button class="sm:mt-0 mr-2" mat-flat-button style="background-color: var(--mat-standard-button-toggle-selected-state-background-color);" (click)="onNoClick()">
+        Cancel
+    </button>
+    <button [disabled]="paymentForm.invalid || paymentForm.disabled" class="sm:mt-0 " mat-flat-button style="background-color: #0D0243; color: white;" (click)="purchase()">
+        Purchase
+    </button>
+</mat-dialog-actions>

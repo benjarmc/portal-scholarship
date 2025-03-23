@@ -11,14 +11,25 @@
                 </div>
             </div>
         </div>
-        <div class="flex flex-auto overflow-auto mt-7 bg-card rounded-lg h-[70vh]">
-            <div class="flex flex-auto flex-col overflow-hidden sm:overflow-y-auto">
+        <div class="flex flex-auto overflow-y-auto overflow-x-hidden mt-7 bg-card rounded-lg h-[70vh]">
+            <div class="flex flex-auto flex-col sm:overflow-y-auto overflow-x-hidden">
                 <form class="mt-8" [formGroup]="studentForm" #searchFormNgForm="ngForm">
-
-                    <div class="text-lg font-semibold tracking-tight ml-8 pr-10 items-center justify-end">
+                    <div class="profile-container" *ngIf="isLoading()"></div>
+                    <div class="profile-container" *ngIf="!isLoading()">
+                        <img id="pic" [src]="url()"  class="profile-pic">
+                        <button class="edit-button" onclick="document.getElementById('file-input').click()">
+                            <img src="public/camara.png" alt="">
+                        </button>
+                        <span *ngIf="isLoading()" class="loading-text">Loading...</span>
+                        <input type="file" id="file-input" accept="image/*" (change)="onFileChange($event)" style="display:none;" [formControlName]="'image'" >
+                    </div>
+                    <div class="profile-name">
+                        <div class="text-3xl font-semibold">{{name()}}</div>
+                    </div>
+                    <div class="text-lg font-semibold tracking-tight ml-8 pr-10 items-center justify-end w-full pr-18">
                         About
                         <div class="flex w-full justify-end -mt-10">
-                            <button (click)="update()" mat-button class="bg-custom text-white w-60">
+                            <button (click)="update()" mat-button class="bg-custom text-white w-40">
                                 Update
                             </button>
                         </div>
@@ -52,34 +63,52 @@
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
+                                <mat-label>Phone</mat-label>
+                                <input id="phone" matInput [formControlName]="'phone'" />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 w-78 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
                                 <mat-label>Date of birth</mat-label>
-                                <input type="date" id="birthdate" matInput [formControlName]="'birthdate'" />
+                                <input id="birthdate" matInput [matDatepicker]="picker" placeholder="MM/DD/YYYY" [formControlName]="'birthdate'" (dateChange)="getAge()"/>
+                                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                <mat-datepicker #picker></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                        <div class="flex h-17 w-78 flex-col overflow-hidden">
+                            <mat-form-field class="w-full">
+                                <mat-label>Age</mat-label>
+                                <input id="age" matInput [formControlName]="'age'" readonly />
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                                 <mat-label>Country</mat-label>
-                                <select id="country" matNativeControl [formControlName]="'country'">
-                                    <option value=""></option>
-                                    <option *ngFor="let country of countries" [value]="country.code">{{country.name}}
-                                    </option>
-                                </select>
+                                <mat-select id="country" matNativeControl [formControlName]="'country'">
+                                    <mat-option value="">Select a country</mat-option>
+                                    <mat-option *ngFor="let country of countries" [value]="country.code">{{country.name}}
+                                    </mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
                                 <mat-label>Gender</mat-label>
-                                <select id="gender" matNativeControl [formControlName]="'gender'">
-                                    <option value=""></option>
-                                    <option *ngFor="let gender of genders" [value]="gender.name">{{gender.name}}
-                                    </option>
-                                </select>
+                                <mat-select id="gender" matNativeControl [formControlName]="'gender'">
+                                    <mat-option value="">Select a gender</mat-option>
+                                    <mat-option *ngFor="let gender of genders" [value]="gender.name">{{gender.name}}
+                                    </mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full">
                                 <mat-label>Funding source</mat-label>
-                                <input id="fundingSource" matInput [formControlName]="'fundingSource'" />
+                                <mat-select id="fundingSource" matNativeControl [formControlName]="'fundingSource'">
+                                    <mat-option value="">Select a Funding Source</mat-option>
+                                    <mat-option *ngFor="let fundingSource of fundingSources" [value]="fundingSource.name">{{fundingSource.name}}
+                                    </mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                     </div>
@@ -97,11 +126,11 @@
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                                 <mat-label>Area of study</mat-label>
-                                <select id="studyArea" matNativeControl [formControlName]="'studyArea'">
-                                    <option value=""></option>
-                                    <option *ngFor="let studyArea of studyAreas" [value]="studyArea.name">
-                                        {{studyArea.name}}</option>
-                                </select>
+                                <mat-select id="studyArea" matNativeControl [formControlName]="'studyArea'">
+                                    <mat-option value="">Select an Area of study</mat-option>
+                                    <mat-option *ngFor="let studyArea of studyAreas" [value]="studyArea.name">
+                                        {{studyArea.name}}</mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
@@ -131,21 +160,21 @@
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                                 <mat-label>Level of study</mat-label>
-                                <select id="studyLevel" matNativeControl [formControlName]="'studyLevel'">
-                                    <option value=""></option>
-                                    <option *ngFor="let studyLevel of studyLevels" [value]="studyLevel.name">
-                                        {{studyLevel.name}}</option>
-                                </select>
+                                <mat-select id="studyLevel" matNativeControl [formControlName]="'studyLevel'">
+                                    <mat-option value="">Select a Level of study</mat-option>
+                                    <mat-option *ngFor="let studyLevel of studyLevels" [value]="studyLevel.name">
+                                        {{studyLevel.name}}</mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                                 <mat-label>Area of study</mat-label>
-                                <select id="planStudyArea" matNativeControl [formControlName]="'planStudyArea'">
-                                    <option value=""></option>
-                                    <option *ngFor="let studyArea of studyAreas" [value]="studyArea.code">
-                                        {{studyArea.name}}</option>
-                                </select>
+                                <mat-select id="planStudyArea" matNativeControl [formControlName]="'planStudyArea'">
+                                    <mat-option value="">Select an area of study</mat-option>
+                                    <mat-option *ngFor="let studyArea of studyAreas" [value]="studyArea.name">
+                                        {{studyArea.name}}</mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
@@ -157,55 +186,55 @@
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                                 <mat-label>Country of study</mat-label>
-                                <select id="studyCountry" matNativeControl [formControlName]="'studyCountry'"
+                                <mat-select id="studyCountry" matNativeControl [formControlName]="'studyCountry'"
                                     (change)="onSelectCountry()">
-                                    <option value=""></option>
-                                    <option *ngFor="let country of countries" [value]="country.code">{{country.name}}
-                                    </option>
-                                </select>
+                                    <mat-option value="">Select a country</mat-option>
+                                    <mat-option *ngFor="let country of countries" [value]="country.code">{{country.name}}
+                                    </mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                                 <mat-label>State of study</mat-label>
-                                <select id="studyState" matNativeControl [formControlName]="'studyState'" [ngModel]="stateSelected()">
-                                    <option value=""></option>
-                                    <option *ngFor="let state of states" [value]="state.name">{{state.name}}</option>
-                                </select>
+                                <mat-select id="studyState" matNativeControl [formControlName]="'studyState'" [ngModel]="stateSelected()">
+                                    <mat-option value="">Select a state</mat-option>
+                                    <mat-option *ngFor="let state of states" [value]="state.name">{{state.name}}</mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                                 <mat-label>First school of interest</mat-label>
-                                <select id="firstSchool" matNativeControl [formControlName]="'firstSchool'">
-                                    <option value=""></option>
-                                    <option *ngFor="let school of schools" [value]="school.university">
-                                        {{school.university}}</option>
-                                </select>
+                                <mat-select id="firstSchool" matNativeControl [formControlName]="'firstSchool'">
+                                    <mat-option value="">Select a first school of interest</mat-option>
+                                    <mat-option *ngFor="let school of schools" [value]="school.university">
+                                        {{school.university}}</mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                                 <mat-label>Second school of interest</mat-label>
-                                <select id="secondSchool" matNativeControl [formControlName]="'secondSchool'">
-                                    <option value=""></option>
-                                    <option *ngFor="let school of schools" [value]="school.university">
-                                        {{school.university}}</option>
-                                </select>
+                                <mat-select id="secondSchool" matNativeControl [formControlName]="'secondSchool'">
+                                    <mat-option value="">Select a second school of interest</mat-option>
+                                    <mat-option *ngFor="let school of schools" [value]="school.university">
+                                        {{school.university}}</mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                         <div class="flex h-17 w-78 flex-col overflow-hidden">
                             <mat-form-field class="w-full" [subscriptSizing]="'dynamic'">
                                 <mat-label>Third school of interest</mat-label>
-                                <select id="thirdSchool" matNativeControl [formControlName]="'thirdSchool'">
-                                    <option value=""></option>
-                                    <option *ngFor="let school of schools" [value]="school.university">
-                                        {{school.university}}</option>
-                                </select>
+                                <mat-select id="thirdSchool" matNativeControl [formControlName]="'thirdSchool'">
+                                    <mat-option value="">Select a third school of interest</mat-option>
+                                    <mat-option *ngFor="let school of schools" [value]="school.university">
+                                        {{school.university}}</mat-option>
+                                </mat-select>
                             </mat-form-field>
                         </div>
                     </div>
-                    <div class="sm:col-span-4 flex items-center justify-end mr-8 mb-8">
+                    <div class="sm:col-span-4 flex items-center justify-end mr-8 mb-8 mt-5">
                         <button (click)="update()" mat-button class="bg-custom text-white w-60">
                             Update
                         </button>

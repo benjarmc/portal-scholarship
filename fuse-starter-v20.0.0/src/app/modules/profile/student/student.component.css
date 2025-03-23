@@ -1,0 +1,70 @@
+.profile-container {
+    position: relative;
+    display: inline-block;
+    width: 100px;
+    height: 100px;
+    margin-left: 65px;
+    margin-bottom: 10px;
+}
+
+.profile-name{
+    position: relative;
+    width: 80%;
+    height: 100px;
+    margin-left: 35px;
+}
+
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: opacity 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Sombra */
+    transition: box-shadow 0.3s ease;
+    /* Transición suave al pasar el mouse */
+}
+
+.edit-button {
+    width: 50px;
+    position: absolute;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    /* Oculto por defecto */
+    transition: opacity 0.3s;
+    top: 25px;
+    left: 25px;
+}
+
+.loading-text {
+    position: absolute;
+    top: 40px;
+    left: 18px;
+    text-shadow: 1px 1px 2px rgb(93, 93, 93);
+
+}
+
+.profile-container:hover .edit-button {
+    opacity: 1;
+    /* Mostrar al pasar el mouse */
+}
+
+.profile-container:hover .profile-pic {
+    filter: brightness(0.4) blur(1px);
+
+    /* Opacidad de la imagen al pasar el mouse */
+    cursor: pointer;
+}
+
+.edit-icon {
+    font-size: 30px;
+    color: white;
+    /* Color del lápiz */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}

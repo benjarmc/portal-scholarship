@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ViewEncapsulation, WritableSignal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
@@ -21,7 +21,8 @@ import { SearchComponent } from 'app/layout/common/search/search.component';
 import { ShortcutsComponent } from 'app/layout/common/shortcuts/shortcuts.component';
 import { UserComponent } from 'app/layout/common/user/user.component';
 import { Subject, takeUntil } from 'rxjs';
-
+import { UsersService } from 'app/services/user.service';
+import { SyncService } from 'app/services/sync.service';
 @Component({
     selector: 'classy-layout',
     templateUrl: './classy.component.html',
@@ -42,12 +43,17 @@ import { Subject, takeUntil } from 'rxjs';
         RouterOutlet,
         QuickChatComponent,
     ],
+    providers: [
+        SyncService
+    ]
 })
 export class ClassyLayoutComponent implements OnInit, OnDestroy {
     isScreenSmall: boolean;
     navigation: Navigation;
     user: User;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
+    url: WritableSignal<any | undefined> = signal(undefined)
+    isLoading = true
 
     /**
      * Constructor
@@ -58,8 +64,10 @@ export class ClassyLayoutComponent implements OnInit, OnDestroy {
         private _navigationService: NavigationService,
         private _userService: UserService,
         private _fuseMediaWatcherService: FuseMediaWatcherService,
-        private _fuseNavigationService: FuseNavigationService
-    ) {}
+        private _fuseNavigationService: FuseNavigationService,
+        private userService: UsersService,
+        private syncService: SyncService
+    ) { }
 
     // -----------------------------------------------------------------------------------------------------
     // @ Accessors
@@ -101,6 +109,13 @@ export class ClassyLayoutComponent implements OnInit, OnDestroy {
                 // Check if the screen is small
                 this.isScreenSmall = !matchingAliases.includes('md');
             });
+
+        this.syncService.syncImage.subscribe(data => {
+            if (data) {
+                this.searchImage()
+            }
+        })
+        this.searchImage()
     }
 
     /**
@@ -132,5 +147,23 @@ export class ClassyLayoutComponent implements OnInit, OnDestroy {
             // Toggle the opened status
             navigation.toggle();
         }
+    }
+
+    searchImage() {
+        this.userService.searchImage(localStorage.userId).subscribe((res) => {
+            if (res instanceof ArrayBuffer) {
+                if(res.byteLength > 43){
+                    var blobFile = new Blob([res])
+                    const url = URL.createObjectURL(blobFile);
+                    this.url.set(url)
+                }else{
+                    this.url.set("public/user.png")
+                }
+                
+            } else {
+                this.url.set("public/user.png")
+            }
+            this.isLoading = false
+        })
     }
 }

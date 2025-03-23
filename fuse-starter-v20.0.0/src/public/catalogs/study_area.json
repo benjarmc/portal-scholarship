@@ -1,24 +1,57 @@
 [
     {
+        "name": "Accounting"
+    },
+    {
         "name": "Art"
+    },
+    {
+        "name": "Aviation - Fixed-Wing Pilot (Airplane)"
+    },
+    {
+        "name": "Biology"
     },
     {
         "name": "Business"
     },
     {
         "name": "Communications"
-    }, 
+    },
     {
-        "name": "Computer science"
+        "name": "Computer Science"
+    },
+    {
+        "name": "Continuing Education"
+    },
+    {
+        "name": "Criminal Justice"
+    },
+    {
+        "name": "Economics"
     },
     {
         "name": "Education"
     },
     {
+        "name": "Electronics"
+    },
+    {
         "name": "Engineering"
     },
     {
+        "name": "General studies"
+    },
+    {
+        "name": "Graduate / masters"
+    },
+    {
         "name": "Hospitality"
+    },
+    {
+        "name": "Information Technology"
+    },
+    {
+        "name": "IT and Cybersecurity"
     },
     {
         "name": "Law"
@@ -27,10 +60,28 @@
         "name": "Liberal arts"
     },
     {
+        "name": "Management"
+    },
+    {
         "name": "Math"
     },
     {
+        "name": "Masters of Business Administration / MBA"
+    },
+    {
+        "name": "Masters of Science in Sports Conditioning & Performance / MSSCP"
+    },
+    {
+        "name": "Masters of Public Administration / MPA"
+    },
+    {
+        "name": "MBA"
+    },
+    {
         "name": "Medicine"
+    },
+    {
+        "name": "Non-Degree Seeking"
     },
     {
         "name": "Other"
@@ -40,5 +91,8 @@
     },
     {
         "name": "Science"
+    },
+    {
+        "name": "Speedway"
     }
 ]
