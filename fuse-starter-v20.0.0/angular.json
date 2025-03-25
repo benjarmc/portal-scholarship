@@ -56,6 +56,14 @@
                         "scripts": []
                     },
                     "configurations": {
+                        "local": {
+                            "assets": [
+                                "src/public"
+                            ],
+                            "optimization": false,
+                            "extractLicenses": false,
+                            "sourceMap": true
+                        },
                         "production": {
                             "assets": [
                                 "src/.htaccess",
@@ -73,7 +81,13 @@
                                     "maximumError": "90kb"
                                 }
                             ],
-                            "outputHashing": "all"
+                            "outputHashing": "all",
+                            "fileReplacements": [
+                                {
+                                    "replace": "src/environments/environment.ts",
+                                    "with": "src/environments/environment.production.ts"
+                                }
+                            ]
                         },
                         "development": {
                             "assets": [
@@ -102,7 +116,7 @@
                             "buildTarget": "angular-app:build:development"
                         }
                     },
-                    "defaultConfiguration": "development"
+                    "defaultConfiguration": "local"
                 },
                 "extract-i18n": {
                     "builder": "@angular-devkit/build-angular:extract-i18n"
