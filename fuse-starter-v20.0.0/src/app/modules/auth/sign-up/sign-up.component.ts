@@ -120,7 +120,7 @@ export class AuthSignUpComponent implements OnInit {
                     localStorage.setItem("firstname", res.firstname)
                     localStorage.setItem("lastname", res.lastname)
                     localStorage.setItem("email", res.email)*/
-                    window.location.href = "sign-in"
+                    this._router.navigate(['sign-in']);
                 }
 
             },
